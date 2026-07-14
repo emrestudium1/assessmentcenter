@@ -1,0 +1,2468 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian Assessment Suite — The Anonymous Revenue Warning</title>
+<meta name="description" content="A twenty-five-minute group assessment-centre simulation for prospective auditors: responding to an emerging audit crisis under commercial and ethical pressure.">
+<style>
+:root{
+  --navy-900:#071726;
+  --navy-800:#0B1F33;
+  --navy-700:#132B42;
+  --navy-600:#1D3A55;
+  --paper:#F4F6F8;
+  --white:#FFFFFF;
+  --grey-100:#EAEEF2;
+  --grey-200:#DCE3E9;
+  --grey-400:#96A5B2;
+  --grey-600:#5B6B7A;
+  --ink:#12222F;
+  --brass:#B8863B;
+  --brass-soft:#F2E7D3;
+  --brass-deep:#8E6526;
+  --alert:#A32B2B;
+  --alert-soft:#F7E7E7;
+  --ok:#2E6B52;
+  --ok-soft:#E3F0EA;
+
+  --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --shadow-sm:0 1px 2px rgba(7,23,38,.06), 0 2px 6px rgba(7,23,38,.05);
+  --shadow-md:0 2px 6px rgba(7,23,38,.06), 0 12px 28px rgba(7,23,38,.09);
+  --shadow-lg:0 8px 20px rgba(7,23,38,.12), 0 32px 64px rgba(7,23,38,.18);
+  --radius:10px;
+  --radius-sm:6px;
+  --maxw:1180px;
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--ink);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+h1,h2,h3,h4{font-family:var(--serif); font-weight:600; line-height:1.2; margin:0; letter-spacing:-.01em;}
+p{margin:0 0 1em;}
+p:last-child{margin-bottom:0;}
+button{font-family:inherit; font-size:inherit; cursor:pointer;}
+:focus-visible{outline:3px solid var(--brass); outline-offset:2px; border-radius:3px;}
+[hidden]{display:none !important;}
+
+.eyebrow{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--brass-deep);
+  margin:0 0 10px;
+  display:block;
+}
+.eyebrow--light{color:var(--brass);}
+.muted{color:var(--grey-600);}
+.small{font-size:13.5px;}
+
+.chrome{
+  position:sticky; top:0; z-index:60;
+  background:linear-gradient(180deg,var(--navy-800) 0%,var(--navy-900) 100%);
+  color:var(--white);
+  border-bottom:1px solid rgba(184,134,59,.35);
+  box-shadow:0 1px 0 rgba(255,255,255,.04) inset, 0 8px 24px rgba(7,23,38,.18);
+}
+.chrome__inner{
+  max-width:var(--maxw); margin:0 auto; padding:12px 20px;
+  display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+}
+.brand{display:flex; align-items:center; gap:11px; min-width:0;}
+.brand__mark{width:30px;height:30px;flex:0 0 30px;}
+.brand__text{display:flex; flex-direction:column; line-height:1.15; min-width:0;}
+.brand__name{font-family:var(--serif); font-size:16px; letter-spacing:.02em;}
+.brand__sub{font-family:var(--mono); font-size:9.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--grey-400);}
+.chrome__spacer{flex:1 1 auto;}
+
+.timer{
+  display:flex; align-items:center; gap:10px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:8px;
+  padding:6px 12px 6px 10px;
+}
+.timer__label{font-family:var(--mono); font-size:9.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--grey-400); display:block;}
+.timer__value{font-family:var(--mono); font-size:22px; font-variant-numeric:tabular-nums; letter-spacing:.04em; line-height:1.1; display:block;}
+.timer__ring{width:26px;height:26px;flex:0 0 26px;}
+.timer__ring circle{fill:none; stroke-width:3;}
+.timer__ring .track{stroke:rgba(255,255,255,.16);}
+.timer__ring .bar{stroke:var(--brass); stroke-linecap:round; transform:rotate(-90deg); transform-origin:50% 50%; transition:stroke-dashoffset .95s linear, stroke .4s ease;}
+.timer.is-urgent{border-color:rgba(226,120,120,.55); background:rgba(163,43,43,.22); animation:pulse 1.6s ease-in-out infinite;}
+.timer.is-urgent .timer__value{color:#FFD9D9;}
+.timer.is-urgent .timer__ring .bar{stroke:#E88A8A;}
+.timer.is-idle .timer__value{color:var(--grey-400);}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(163,43,43,0);}50%{box-shadow:0 0 0 5px rgba(163,43,43,.22);}}
+
+.chrome__tools{display:flex; gap:8px;}
+.icon-btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:36px;height:36px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.14);
+  color:var(--white);
+  border-radius:8px;
+  transition:background .18s ease, border-color .18s ease;
+}
+.icon-btn:hover{background:rgba(255,255,255,.13); border-color:rgba(184,134,59,.6);}
+.icon-btn svg{width:17px;height:17px;}
+
+.rail{background:var(--navy-900); border-bottom:1px solid rgba(255,255,255,.06);}
+.rail__inner{max-width:var(--maxw); margin:0 auto; padding:0 20px 10px; display:flex; gap:4px; align-items:flex-end; overflow-x:auto; scrollbar-width:none;}
+.rail__inner::-webkit-scrollbar{display:none;}
+.step{flex:1 1 0; min-width:74px;}
+.step__bar{height:3px; background:rgba(255,255,255,.13); border-radius:2px; transition:background .35s ease;}
+.step__name{
+  font-family:var(--mono); font-size:9px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--grey-400); margin-top:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  transition:color .35s ease;
+}
+.step.is-done .step__bar{background:rgba(184,134,59,.45);}
+.step.is-done .step__name{color:var(--grey-600);}
+.step.is-active .step__bar{background:var(--brass);}
+.step.is-active .step__name{color:var(--brass-soft);}
+
+.ribbon{background:var(--navy-700); color:var(--grey-100); border-bottom:1px solid rgba(255,255,255,.06);}
+.ribbon__inner{
+  max-width:var(--maxw); margin:0 auto; padding:7px 20px;
+  display:flex; gap:20px; align-items:center; flex-wrap:wrap;
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.09em; text-transform:uppercase;
+}
+.ribbon__item{display:flex; gap:7px; align-items:center; color:var(--grey-400);}
+.ribbon__item b{color:var(--white); font-weight:500;}
+.status-dot{width:7px;height:7px;border-radius:50%; background:var(--brass); flex:0 0 7px;}
+.status-dot.is-red{background:#E06666; box-shadow:0 0 0 3px rgba(224,102,102,.18);}
+.status-dot.is-green{background:#63B18E;}
+
+main{max-width:var(--maxw); margin:0 auto; padding:32px 20px 120px;}
+.phase{animation:fade .45s ease both;}
+@keyframes fade{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+
+.phase__head{margin-bottom:22px; max-width:760px;}
+.phase__head h2{font-size:clamp(25px,3.4vw,34px); margin-bottom:8px;}
+.phase__head p{color:var(--grey-600);}
+
+.card{background:var(--white); border:1px solid var(--grey-200); border-radius:var(--radius); box-shadow:var(--shadow-sm);}
+.card__pad{padding:22px 24px;}
+.grid{display:grid; gap:18px;}
+@media(min-width:900px){
+  .grid--2{grid-template-columns:1fr 1fr;}
+  .grid--sidebar{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);}
+}
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  padding:12px 22px; border-radius:8px; border:1px solid transparent;
+  font-weight:600; font-size:15px; letter-spacing:.01em;
+  transition:transform .12s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease, color .2s ease;
+}
+.btn svg{width:16px;height:16px;}
+.btn--primary{background:var(--navy-800); color:var(--white); box-shadow:var(--shadow-sm);}
+.btn--primary:hover:not(:disabled){background:var(--navy-700); box-shadow:var(--shadow-md); transform:translateY(-1px);}
+.btn--brass{background:var(--brass); color:#2A1D08; box-shadow:0 2px 10px rgba(184,134,59,.35);}
+.btn--brass:hover:not(:disabled){background:#C9963F; transform:translateY(-1px); box-shadow:0 6px 18px rgba(184,134,59,.4);}
+.btn--ghost{background:transparent; color:var(--navy-800); border-color:var(--grey-200);}
+.btn--ghost:hover:not(:disabled){border-color:var(--navy-600); background:var(--white);}
+.btn--quiet{background:transparent; color:var(--grey-600); border-color:transparent; padding:10px 12px; font-weight:500;}
+.btn--quiet:hover{color:var(--navy-800); background:var(--grey-100);}
+.btn--danger{background:var(--alert); color:#fff;}
+.btn--danger:hover{background:#8C2222;}
+.btn:disabled{opacity:.42; cursor:not-allowed; transform:none !important; box-shadow:none;}
+.btn--lg{padding:15px 30px; font-size:16px;}
+.btn-row{display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:24px;}
+
+.hero{
+  position:relative;
+  background:linear-gradient(155deg,var(--navy-800) 0%,var(--navy-900) 62%,#04101B 100%);
+  color:var(--white); border-radius:14px;
+  padding:clamp(34px,5.5vw,66px);
+  overflow:hidden; box-shadow:var(--shadow-lg);
+}
+.hero::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(720px 320px at 88% -8%, rgba(184,134,59,.20), transparent 62%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.028) 0 1px, transparent 1px 78px);
+}
+.hero__grid{position:relative; z-index:1; display:grid; gap:38px;}
+@media(min-width:960px){.hero__grid{grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr); align-items:center;}}
+.hero h1{font-size:clamp(34px,5vw,54px); line-height:1.06; margin:0 0 18px;}
+.hero h1 em{font-style:normal; color:var(--brass); display:block;}
+.hero__lede{font-size:17.5px; color:#C7D3DD; max-width:52ch; margin-bottom:26px;}
+.hero__note{margin-top:26px; padding-top:18px; border-top:1px solid rgba(255,255,255,.12); font-size:13px; color:var(--grey-400); max-width:56ch;}
+
+.spec{background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.12); border-radius:var(--radius); padding:6px 20px;}
+.spec__row{display:flex; justify-content:space-between; gap:16px; padding:14px 0; border-bottom:1px solid rgba(255,255,255,.09);}
+.spec__row:last-child{border-bottom:0;}
+.spec__k{font-family:var(--mono); font-size:10px; letter-spacing:.13em; text-transform:uppercase; color:var(--grey-400);}
+.spec__v{font-size:14px; text-align:right; color:#E7EDF2;}
+.spec__v strong{color:var(--brass); font-weight:600;}
+
+.brief-list{list-style:none; margin:0; padding:0; display:grid; gap:1px; background:var(--grey-200); border-radius:var(--radius); overflow:hidden; border:1px solid var(--grey-200);}
+.brief-list li{background:var(--white); padding:16px 20px; display:flex; gap:14px; align-items:flex-start;}
+.brief-list .num{font-family:var(--mono); font-size:11px; color:var(--brass-deep); padding-top:4px; flex:0 0 22px;}
+.brief-list b{display:block; margin-bottom:2px;}
+.brief-list span span{color:var(--grey-600); font-size:14.5px;}
+
+.consent{
+  margin-top:22px; padding:18px 20px;
+  background:var(--brass-soft); border:1px solid #E4D3B2; border-radius:var(--radius);
+  display:flex; gap:13px; align-items:flex-start;
+}
+.consent input{margin-top:4px; width:18px; height:18px; accent-color:var(--brass-deep); flex:0 0 18px;}
+.consent label{font-weight:600; color:#5A4113; cursor:pointer;}
+.consent .small{font-weight:400; color:#7A5C20; display:block; margin-top:2px;}
+
+.desk{position:relative; padding-left:26px;}
+.desk::before{content:""; position:absolute; left:6px; top:6px; bottom:6px; width:1px; background:linear-gradient(180deg,var(--brass) 0%, var(--grey-200) 100%);}
+.signal{
+  position:relative; margin-bottom:16px;
+  background:var(--white); border:1px solid var(--grey-200);
+  border-radius:var(--radius); box-shadow:var(--shadow-sm);
+  animation:slide .5s ease both;
+}
+@keyframes slide{from{opacity:0; transform:translateX(-12px);} to{opacity:1; transform:none;}}
+.signal::before{content:""; position:absolute; left:-24px; top:24px; width:9px;height:9px;border-radius:50%; background:var(--white); border:2px solid var(--brass);}
+.signal.is-new::before{background:var(--brass); box-shadow:0 0 0 4px rgba(184,134,59,.2);}
+.signal__head{display:flex; gap:12px; align-items:flex-start; padding:16px 18px 12px; border-bottom:1px solid var(--grey-100);}
+.avatar{
+  width:36px;height:36px;flex:0 0 36px; border-radius:7px;
+  background:var(--navy-700); color:var(--white);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--mono); font-size:12px; letter-spacing:.04em;
+}
+.avatar.is-anon{background:var(--alert);}
+.avatar.is-sys{background:var(--brass-deep);}
+.signal__meta{flex:1 1 auto; min-width:0;}
+.signal__from{font-weight:600; font-size:14.5px;}
+.signal__role{font-size:12.5px; color:var(--grey-600);}
+.signal__time{font-family:var(--mono); font-size:10.5px; color:var(--grey-400); white-space:nowrap;}
+.tag{display:inline-block; font-family:var(--mono); font-size:9.5px; letter-spacing:.11em; text-transform:uppercase; padding:3px 7px; border-radius:4px; background:var(--grey-100); color:var(--grey-600); margin-left:8px;}
+.tag.is-alert{background:var(--alert-soft); color:var(--alert);}
+.signal__body{padding:14px 18px 16px; font-size:15px;}
+.signal__body q{quotes:"\201C" "\201D"; font-style:italic;}
+
+.classify{padding:0 18px 16px;}
+.classify__label{font-family:var(--mono); font-size:10px; letter-spacing:.11em; text-transform:uppercase; color:var(--grey-600); margin-bottom:9px;}
+.chips{display:flex; flex-wrap:wrap; gap:7px;}
+.chip{
+  background:var(--white); border:1px solid var(--grey-200); color:var(--grey-600);
+  padding:7px 13px; border-radius:99px; font-size:13px; font-weight:500; transition:all .16s ease;
+}
+.chip:hover{border-color:var(--navy-600); color:var(--navy-800);}
+.chip[aria-pressed="true"]{background:var(--navy-800); border-color:var(--navy-800); color:var(--white);}
+.chip[aria-pressed="true"]:hover{background:var(--navy-700);}
+
+.prompt-note{
+  margin-top:12px; padding:10px 13px;
+  background:var(--grey-100); border-left:2px solid var(--brass);
+  border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+  font-size:13.5px; color:var(--grey-600);
+}
+.prompt-note b{color:var(--navy-800);}
+
+.desk-status{
+  display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
+  padding:14px 18px; margin-bottom:18px;
+  background:var(--white); border:1px solid var(--grey-200); border-radius:var(--radius); box-shadow:var(--shadow-sm);
+}
+.counter{font-family:var(--mono); font-size:12px; color:var(--grey-600);}
+.counter b{color:var(--navy-800); font-size:15px;}
+
+.action{
+  display:flex; gap:13px; align-items:flex-start; width:100%; text-align:left;
+  background:var(--white); border:1px solid var(--grey-200); border-radius:var(--radius);
+  padding:14px 16px; margin-bottom:9px;
+  transition:border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+.action:hover:not(:disabled){border-color:var(--navy-600); box-shadow:var(--shadow-sm);}
+.action[aria-pressed="true"]{border-color:var(--brass); background:#FDFBF6; box-shadow:0 0 0 1px var(--brass) inset;}
+.action__rank{
+  width:26px;height:26px;flex:0 0 26px; border-radius:6px;
+  background:var(--grey-100); color:var(--grey-400);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--mono); font-size:12px; font-weight:600; transition:all .16s ease;
+}
+.action[aria-pressed="true"] .action__rank{background:var(--brass); color:#2A1D08;}
+.action__text{flex:1 1 auto; font-size:14.5px; line-height:1.45;}
+.action__cat{display:block; font-family:var(--mono); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--grey-400); margin-top:4px;}
+.action:disabled{opacity:.45; cursor:not-allowed;}
+
+.board{background:var(--navy-800); color:var(--white); border-radius:var(--radius); padding:20px 22px; position:sticky; top:150px;}
+.board h3{font-size:19px; margin-bottom:4px;}
+.board__slots{list-style:none; margin:16px 0 0; padding:0; display:grid; gap:9px;}
+.board__slot{
+  display:flex; gap:11px; align-items:center;
+  background:rgba(255,255,255,.05); border:1px dashed rgba(255,255,255,.18);
+  border-radius:var(--radius-sm); padding:11px 13px; font-size:13.5px; color:var(--grey-400); min-height:48px;
+}
+.board__slot.is-filled{background:rgba(184,134,59,.14); border:1px solid rgba(184,134,59,.5); color:var(--white);}
+.board__slot .n{font-family:var(--mono); font-size:11px; color:var(--brass); flex:0 0 auto;}
+.board__slot .x{margin-left:auto; background:none; border:0; color:var(--grey-400); padding:3px 6px; border-radius:4px; line-height:1; font-size:16px;}
+.board__slot .x:hover{color:#fff; background:rgba(255,255,255,.12);}
+.caution{
+  margin-top:14px; padding:11px 13px;
+  background:rgba(163,43,43,.18); border:1px solid rgba(224,102,102,.35);
+  border-radius:var(--radius-sm); font-size:13px; color:#F3D6D6;
+}
+.caution b{color:#fff;}
+
+.approach{
+  width:100%; text-align:left; background:var(--white);
+  border:1px solid var(--grey-200); border-radius:var(--radius);
+  padding:18px 20px; box-shadow:var(--shadow-sm);
+  transition:all .16s ease; height:100%;
+}
+.approach:hover{border-color:var(--navy-600); transform:translateY(-2px); box-shadow:var(--shadow-md);}
+.approach[aria-pressed="true"]{border-color:var(--brass); box-shadow:0 0 0 1px var(--brass) inset, var(--shadow-md);}
+.approach__letter{font-family:var(--serif); font-size:26px; color:var(--brass); line-height:1; display:block; margin-bottom:9px;}
+.approach__title{font-weight:600; font-size:16px; margin-bottom:5px; display:block;}
+.approach__sub{font-size:13.5px; color:var(--grey-600); display:block;}
+
+.conseq{display:grid; gap:16px; margin-top:20px;}
+@media(min-width:820px){.conseq{grid-template-columns:repeat(3,1fr);}}
+.conseq__col{border-radius:var(--radius); padding:17px 19px; border:1px solid;}
+.conseq__col h4{font-size:14px; margin-bottom:10px;}
+.conseq__col ul{margin:0; padding-left:17px; font-size:13.5px; line-height:1.55;}
+.conseq__col li{margin-bottom:7px;}
+.conseq__col li:last-child{margin-bottom:0;}
+.c-pro{background:var(--ok-soft); border-color:#C7DFD3; color:#1F4A38;}
+.c-risk{background:var(--brass-soft); border-color:#E4D3B2; color:#5A4113;}
+.c-impact{background:var(--alert-soft); border-color:#EBCDCD; color:#7A2020;}
+
+.adaptive{
+  margin-top:18px; padding:14px 17px;
+  background:var(--navy-800); color:#D8E1E8; border-radius:var(--radius);
+  font-size:14px; border-left:3px solid var(--brass);
+}
+.adaptive b{color:var(--brass); display:block; font-family:var(--mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; margin-bottom:6px;}
+
+.escalation{
+  background:linear-gradient(150deg,#2A0F0F 0%,#160808 100%);
+  color:#F6E9E9; border-radius:14px; padding:clamp(24px,4vw,40px);
+  border:1px solid rgba(224,102,102,.3); box-shadow:var(--shadow-lg); margin-bottom:24px;
+}
+.escalation h2{color:#fff; font-size:clamp(24px,3.2vw,32px); margin-bottom:10px;}
+.escalation .eyebrow{color:#E88A8A;}
+.dev-list{list-style:none; margin:22px 0 0; padding:0; display:grid; gap:11px;}
+.dev-list li{
+  display:flex; gap:13px; align-items:flex-start;
+  background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--radius); padding:14px 16px; font-size:14.5px;
+}
+.dev-list .clock{font-family:var(--mono); font-size:10.5px; color:#E88A8A; white-space:nowrap; padding-top:3px; flex:0 0 auto;}
+
+.pick{
+  width:100%; text-align:left; display:flex; gap:11px; align-items:flex-start;
+  background:var(--white); border:1px solid var(--grey-200); border-radius:var(--radius-sm);
+  padding:12px 14px; margin-bottom:8px; font-size:14px; transition:all .15s ease;
+}
+.pick:hover:not(:disabled){border-color:var(--navy-600);}
+.pick[aria-pressed="true"]{background:#FDFBF6; border-color:var(--brass); box-shadow:0 0 0 1px var(--brass) inset;}
+.pick:disabled{opacity:.45; cursor:not-allowed;}
+.tick{
+  width:19px;height:19px;flex:0 0 19px; border-radius:4px;
+  border:1.5px solid var(--grey-200); background:var(--white);
+  display:flex; align-items:center; justify-content:center; margin-top:1px;
+}
+.pick[aria-pressed="true"] .tick{background:var(--brass); border-color:var(--brass);}
+.tick svg{width:11px;height:11px; color:#2A1D08; opacity:0;}
+.pick[aria-pressed="true"] .tick svg{opacity:1;}
+
+.task-block{margin-bottom:22px;}
+.task-block h3{font-size:17px; margin-bottom:3px;}
+.task-block .cap{font-family:var(--mono); font-size:10.5px; color:var(--brass-deep); letter-spacing:.09em; text-transform:uppercase; margin-bottom:11px;}
+
+.dash{display:grid; gap:14px;}
+@media(min-width:760px){.dash{grid-template-columns:1fr 1fr;}}
+@media(min-width:1080px){.dash{grid-template-columns:repeat(4,1fr);}}
+.panel{background:var(--white); border:1px solid var(--grey-200); border-radius:var(--radius); padding:16px 18px; box-shadow:var(--shadow-sm);}
+.panel h4{font-size:13px; text-transform:uppercase; letter-spacing:.08em; font-family:var(--mono); font-weight:500; color:var(--brass-deep); margin-bottom:11px; padding-bottom:9px; border-bottom:1px solid var(--grey-100);}
+.panel ul{margin:0; padding-left:16px; font-size:13.5px; line-height:1.5;}
+.panel li{margin-bottom:7px;}
+.panel li:last-child{margin-bottom:0;}
+.panel--dark{background:var(--navy-800); color:#D8E1E8; border-color:var(--navy-700);}
+.panel--dark h4{color:var(--brass); border-bottom-color:rgba(255,255,255,.1);}
+.panel--dark ul{color:#C7D3DD;}
+.panel--alert{background:var(--alert-soft); border-color:#EBCDCD;}
+.panel--alert h4{color:var(--alert); border-bottom-color:#EBCDCD;}
+.panel--alert ul{color:#7A2020;}
+
+.instruction{
+  background:var(--navy-800); color:#fff; border-radius:14px;
+  padding:clamp(24px,4vw,36px); margin:24px 0;
+  display:grid; gap:24px; box-shadow:var(--shadow-lg);
+  border:1px solid rgba(184,134,59,.28);
+}
+@media(min-width:900px){.instruction{grid-template-columns:1.15fr 1fr; align-items:start;}}
+.instruction h2{color:#fff; font-size:clamp(22px,3vw,29px); margin-bottom:12px;}
+.instruction p{color:#C7D3DD;}
+.speak{background:rgba(184,134,59,.13); border:1px solid rgba(184,134,59,.42); border-radius:var(--radius); padding:18px 20px;}
+.speak h3{color:var(--brass); font-size:17px; margin-bottom:8px;}
+.speak ul{margin:12px 0 0; padding-left:17px; font-size:13.5px; color:#D8E1E8; line-height:1.55;}
+.speak li{margin-bottom:5px;}
+
+label.fld{display:block; font-weight:600; font-size:14px; margin-bottom:7px;}
+input[type=text], textarea{
+  width:100%; padding:12px 14px; font-family:inherit; font-size:15px;
+  border:1px solid var(--grey-200); border-radius:8px; background:var(--white); color:var(--ink);
+  transition:border-color .16s ease, box-shadow .16s ease;
+}
+input[type=text]:focus, textarea:focus{outline:none; border-color:var(--brass); box-shadow:0 0 0 3px rgba(184,134,59,.16);}
+textarea{resize:vertical; min-height:110px; line-height:1.55;}
+.field{margin-bottom:18px;}
+.hint{font-size:12.5px; color:var(--grey-600); margin-top:6px;}
+
+.final-opt{
+  width:100%; text-align:left; display:flex; gap:13px; align-items:flex-start;
+  background:var(--white); border:1px solid var(--grey-200); border-radius:var(--radius);
+  padding:15px 17px; margin-bottom:9px; transition:all .15s ease;
+}
+.final-opt:hover{border-color:var(--navy-600);}
+.final-opt[aria-pressed="true"]{border-color:var(--brass); background:#FDFBF6; box-shadow:0 0 0 1px var(--brass) inset;}
+.radio{width:18px;height:18px;flex:0 0 18px; border-radius:50%; border:1.5px solid var(--grey-200); margin-top:2px; position:relative; background:#fff;}
+.final-opt[aria-pressed="true"] .radio{border-color:var(--brass);}
+.final-opt[aria-pressed="true"] .radio::after{content:""; position:absolute; inset:3px; border-radius:50%; background:var(--brass);}
+.final-opt b{display:block; font-size:15px;}
+.final-opt span span{font-size:13.5px; color:var(--grey-600);}
+
+.complete{
+  background:linear-gradient(150deg,var(--navy-800),var(--navy-900));
+  color:#fff; border-radius:14px; padding:clamp(30px,5vw,54px); text-align:center;
+  box-shadow:var(--shadow-lg); border:1px solid rgba(184,134,59,.3);
+}
+.complete h2{font-size:clamp(28px,4vw,40px); margin-bottom:12px;}
+.complete p{color:#C7D3DD; max-width:60ch; margin-left:auto; margin-right:auto;}
+.seal{width:58px;height:58px;margin:0 auto 20px; color:var(--brass); display:block;}
+.stats{display:grid; gap:12px; margin:30px auto 0; max-width:640px;}
+@media(min-width:640px){.stats{grid-template-columns:repeat(3,1fr);}}
+.stat{background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); border-radius:var(--radius); padding:16px;}
+.stat__v{font-family:var(--mono); font-size:24px; color:var(--brass); display:block; line-height:1.2;}
+.stat__k{font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--grey-400); margin-top:4px; display:block;}
+
+.summary-table{width:100%; border-collapse:collapse; font-size:14px;}
+.summary-table th, .summary-table td{text-align:left; padding:11px 12px; border-bottom:1px solid var(--grey-100); vertical-align:top;}
+.summary-table th{font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--grey-600); width:34%; font-weight:500;}
+.summary-table tr:last-child th, .summary-table tr:last-child td{border-bottom:0;}
+
+details.assessor{background:var(--white); border:1px solid var(--grey-200); border-radius:var(--radius); box-shadow:var(--shadow-sm); overflow:hidden; margin-top:22px;}
+details.assessor > summary{
+  list-style:none; cursor:pointer; padding:18px 22px;
+  display:flex; align-items:center; gap:12px;
+  font-family:var(--serif); font-size:19px; font-weight:600;
+  background:var(--white); transition:background .16s ease;
+}
+details.assessor > summary::-webkit-details-marker{display:none;}
+details.assessor > summary:hover{background:var(--grey-100);}
+details.assessor > summary .chev{margin-left:auto; transition:transform .2s ease; color:var(--grey-400); flex:0 0 18px;}
+details.assessor[open] > summary .chev{transform:rotate(90deg);}
+details.assessor > summary .lock{width:18px;height:18px;color:var(--brass-deep); flex:0 0 18px;}
+.assessor__body{padding:4px 22px 24px; border-top:1px solid var(--grey-100);}
+
+.crit{display:grid; gap:12px; margin:18px 0 26px;}
+@media(min-width:820px){.crit{grid-template-columns:1fr 1fr;}}
+.crit__item{border:1px solid var(--grey-200); border-left:3px solid var(--brass); border-radius:0 var(--radius-sm) var(--radius-sm) 0; padding:14px 16px; background:var(--paper);}
+.crit__item h4{font-size:15px; margin-bottom:5px;}
+.crit__item p{font-size:13.5px; color:var(--grey-600);}
+
+.checklist{width:100%; border-collapse:collapse;}
+.checklist th{font-family:var(--mono); font-size:9.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--grey-600); font-weight:500; text-align:center; padding:9px 6px; border-bottom:1px solid var(--grey-200);}
+.checklist thead th:first-child{text-align:left;}
+.checklist td{padding:9px 6px; border-bottom:1px solid var(--grey-100); font-size:14px; text-align:center;}
+.checklist tbody th{text-align:left;}
+.checklist tbody tr:hover{background:var(--paper);}
+.rate{
+  width:26px;height:26px;border-radius:6px; border:1.5px solid var(--grey-200);
+  background:#fff; display:inline-flex; align-items:center; justify-content:center;
+  font-family:var(--mono); font-size:10px; color:var(--grey-400); transition:all .15s ease;
+}
+.rate:hover{border-color:var(--navy-600);}
+.rate[aria-pressed="true"]{background:var(--navy-800); border-color:var(--navy-800); color:#fff;}
+.rate[aria-pressed="true"].r-strong{background:var(--ok); border-color:var(--ok);}
+.rate[aria-pressed="true"].r-limited{background:var(--brass); border-color:var(--brass); color:#2A1D08;}
+.rate[aria-pressed="true"].r-none{background:var(--grey-400); border-color:var(--grey-400);}
+.table-wrap{overflow-x:auto;}
+.notice{margin-top:20px; padding:14px 16px; background:var(--brass-soft); border:1px solid #E4D3B2; border-radius:var(--radius); font-size:13.5px; color:#5A4113;}
+
+.chat-launch{
+  position:fixed; right:20px; bottom:20px; z-index:70;
+  display:flex; align-items:center; gap:10px;
+  background:var(--navy-800); color:#fff;
+  border:1px solid rgba(184,134,59,.4); border-radius:99px;
+  padding:12px 20px 12px 16px; box-shadow:var(--shadow-lg);
+  font-weight:600; font-size:14px;
+  transition:transform .16s ease, background .16s ease;
+}
+.chat-launch:hover{transform:translateY(-2px); background:var(--navy-700);}
+.chat-launch svg{width:17px;height:17px;}
+.chat-launch .badge{width:8px;height:8px;border-radius:50%; background:var(--brass); box-shadow:0 0 0 3px rgba(184,134,59,.25);}
+.chat-launch.is-locked{opacity:.85;}
+
+.chat{
+  position:fixed; right:20px; bottom:20px; z-index:71;
+  width:min(390px, calc(100vw - 40px));
+  height:min(560px, calc(100vh - 110px));
+  background:var(--white); border:1px solid var(--grey-200);
+  border-radius:14px; box-shadow:var(--shadow-lg);
+  display:flex; flex-direction:column; overflow:hidden;
+  animation:pop .28s cubic-bezier(.2,.9,.3,1.2) both;
+}
+@keyframes pop{from{opacity:0; transform:translateY(16px) scale(.97);} to{opacity:1; transform:none;}}
+.chat__head{background:var(--navy-800); color:#fff; padding:14px 16px; display:flex; align-items:center; gap:11px; flex:0 0 auto;}
+.chat__head .dot{width:8px;height:8px;border-radius:50%;background:#63B18E; flex:0 0 8px;}
+.chat__head .dot.is-locked{background:var(--grey-400);}
+.chat__title{font-family:var(--serif); font-size:15.5px; line-height:1.2;}
+.chat__state{font-family:var(--mono); font-size:9px; letter-spacing:.11em; text-transform:uppercase; color:var(--grey-400);}
+.chat__close{margin-left:auto; background:none; border:0; color:var(--grey-400); padding:5px; border-radius:5px; line-height:1;}
+.chat__close:hover{color:#fff; background:rgba(255,255,255,.12);}
+.chat__log{flex:1 1 auto; overflow-y:auto; padding:16px; background:var(--paper); display:flex; flex-direction:column; gap:11px;}
+.msg{max-width:88%; padding:11px 14px; border-radius:12px; font-size:14px; line-height:1.5; animation:fade .3s ease both;}
+.msg--bot{background:var(--white); border:1px solid var(--grey-200); border-bottom-left-radius:3px; box-shadow:var(--shadow-sm);}
+.msg--user{background:var(--navy-800); color:#fff; align-self:flex-end; border-bottom-right-radius:3px;}
+.msg ul{margin:8px 0 0; padding-left:17px;}
+.msg li{margin-bottom:4px;}
+.msg strong{display:block; margin-bottom:5px; color:var(--brass-deep);}
+.chat__ask{flex:0 0 auto; padding:12px; border-top:1px solid var(--grey-200); background:var(--white); display:flex; flex-wrap:wrap; gap:6px; max-height:170px; overflow-y:auto;}
+.ask{background:var(--white); border:1px solid var(--grey-200); color:var(--navy-800); border-radius:99px; padding:7px 13px; font-size:12.5px; font-weight:500; transition:all .15s ease;}
+.ask:hover{background:var(--navy-800); color:#fff; border-color:var(--navy-800);}
+.locked-note{padding:18px; text-align:center; color:var(--grey-600); font-size:13.5px;}
+.locked-note svg{width:26px;height:26px;color:var(--grey-400); margin-bottom:8px;}
+
+.overlay{
+  position:fixed; inset:0; z-index:90;
+  background:rgba(7,23,38,.62); backdrop-filter:blur(3px);
+  display:flex; align-items:center; justify-content:center; padding:20px;
+  animation:fade .2s ease both;
+}
+.modal{background:var(--white); border-radius:14px; max-width:480px; width:100%; box-shadow:var(--shadow-lg); overflow:hidden; animation:pop .3s cubic-bezier(.2,.9,.3,1.2) both;}
+.modal__pad{padding:26px 28px;}
+.modal h3{font-size:22px; margin-bottom:10px;}
+.modal p{color:var(--grey-600); font-size:14.5px;}
+.modal__actions{display:flex; gap:10px; justify-content:flex-end; padding:16px 28px; background:var(--paper); border-top:1px solid var(--grey-200); flex-wrap:wrap;}
+.modal__icon{width:42px;height:42px;color:var(--brass); margin-bottom:14px; display:block;}
+.modal__icon.is-alert{color:var(--alert);}
+
+.toast-zone{position:fixed; top:96px; right:20px; z-index:95; display:flex; flex-direction:column; gap:9px; pointer-events:none;}
+.toast{
+  background:var(--navy-800); color:#fff; border-left:3px solid var(--brass);
+  border-radius:8px; padding:13px 17px; font-size:14px;
+  box-shadow:var(--shadow-lg); max-width:330px; animation:toastIn .35s ease both;
+}
+.toast.is-alert{border-left-color:#E06666;}
+.toast b{display:block; font-family:var(--mono); font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--brass); margin-bottom:4px;}
+.toast.is-alert b{color:#E88A8A;}
+@keyframes toastIn{from{opacity:0; transform:translateX(24px);} to{opacity:1; transform:none;}}
+
+.foot{border-top:1px solid var(--grey-200); margin-top:60px; padding:22px 0 0; color:var(--grey-400); font-size:12px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;}
+
+@media(max-width:640px){
+  .chrome__inner{padding:10px 14px; gap:10px;}
+  .brand__sub{display:none;}
+  .timer__value{font-size:19px;}
+  main{padding:22px 14px 110px;}
+  .rail__inner{padding:0 14px 9px;}
+  .ribbon__inner{padding:6px 14px; gap:12px;}
+  .board{position:static;}
+  .chat{right:10px; bottom:10px; width:calc(100vw - 20px); height:calc(100vh - 90px);}
+  .chat-launch{right:12px; bottom:12px; padding:11px 16px;}
+  .toast-zone{top:auto; bottom:80px; right:10px; left:10px;}
+  .toast{max-width:none;}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important;}
+}
+@media print{
+  .chrome,.rail,.ribbon,.chat,.chat-launch,.btn-row,.toast-zone{display:none !important;}
+  body{background:#fff;}
+}
+</style>
+</head>
+<body>
+
+<header class="chrome">
+  <div class="chrome__inner">
+    <div class="brand">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" rx="6" fill="none" stroke="#B8863B" stroke-width="1.4"/>
+        <path d="M8 22V13.5L16 9l8 4.5V22" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M12 22v-5.5h8V22" fill="none" stroke="#B8863B" stroke-width="1.4"/>
+        <circle cx="16" cy="14.5" r="1.4" fill="#B8863B"/>
+      </svg>
+      <span class="brand__text">
+        <span class="brand__name">Meridian Assessment Suite</span>
+        <span class="brand__sub">Audit &amp; Assurance &middot; Graduate Selection</span>
+      </span>
+    </div>
+
+    <div class="chrome__spacer"></div>
+
+    <div class="timer is-idle" id="timerBox" role="timer">
+      <svg class="timer__ring" viewBox="0 0 36 36" aria-hidden="true">
+        <circle class="track" cx="18" cy="18" r="15"></circle>
+        <circle class="bar" id="timerBar" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="0"></circle>
+      </svg>
+      <span>
+        <span class="timer__label" id="timerLabel">Not started</span>
+        <span class="timer__value" id="timerValue">25:00</span>
+      </span>
+    </div>
+
+    <div class="chrome__tools">
+      <button class="icon-btn" id="btnFull" title="Toggle full screen" aria-label="Toggle full screen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+      <button class="icon-btn" id="btnRestart" title="Restart assessment" aria-label="Restart assessment">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="rail">
+    <div class="rail__inner" id="rail" role="navigation" aria-label="Assessment progress"></div>
+  </div>
+
+  <div class="ribbon" id="ribbon" hidden>
+    <div class="ribbon__inner">
+      <span class="ribbon__item"><span class="status-dot" id="dotStatus"></span> Case status: <b id="caseStatus">Under review</b></span>
+      <span class="ribbon__item">Client: <b>Halberd Industrial Systems plc</b></span>
+      <span class="ribbon__item">Engagement: <b>Year-end audit, 31 December</b></span>
+      <span class="ribbon__item">Report due: <b id="caseDue">Tomorrow, 09:00</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="toast-zone" id="toastZone" aria-live="polite"></div>
+
+<main id="main">
+
+<section class="phase" id="p-landing" aria-labelledby="landing-h">
+  <div class="hero">
+    <div class="hero__grid">
+      <div>
+        <span class="eyebrow eyebrow--light">Assessment Centre &middot; Exercise 04</span>
+        <h1 id="landing-h">The Anonymous<em>Revenue Warning</em></h1>
+        <p class="hero__lede">
+          Your audit team is one signature away from completing the year-end audit of an important
+          client. An anonymous message has just arrived. You have twenty-five minutes to decide, together,
+          what a professional audit team should do next.
+        </p>
+        <button class="btn btn--brass btn--lg" id="btnBegin">
+          Begin assessment
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="hero__note">
+          This exercise assesses professional judgment, communication and ethical reasoning.
+          It contains no accounting calculations and no technical examination. There is no single
+          correct answer &mdash; your reasoning is what is observed.
+        </p>
+      </div>
+
+      <div class="spec">
+        <div class="spec__row"><span class="spec__k">Exercise</span><span class="spec__v">The Anonymous Revenue Warning</span></div>
+        <div class="spec__row"><span class="spec__k">Task type</span><span class="spec__v">Audit disaster scenario<br>Group discussion</span></div>
+        <div class="spec__row"><span class="spec__k">Duration</span><span class="spec__v"><strong>25 minutes</strong></span></div>
+        <div class="spec__row"><span class="spec__k">Format</span><span class="spec__v">Group of 3&ndash;6 &middot; one shared screen</span></div>
+        <div class="spec__row"><span class="spec__k">Output</span><span class="spec__v">One spokesperson presents<br>the group's recommendation</span></div>
+        <div class="spec__row"><span class="spec__k">Observed by</span><span class="spec__v">Human assessor</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="phase" id="p-briefing" hidden aria-labelledby="brief-h">
+  <div class="phase__head">
+    <span class="eyebrow">Briefing &middot; read before the clock starts</span>
+    <h2 id="brief-h">Your role and the rules of engagement</h2>
+    <p>Read this together. The countdown begins only when your group confirms and starts the simulation.</p>
+  </div>
+
+  <div class="grid grid--sidebar">
+    <div>
+      <ul class="brief-list">
+        <li><span class="num">01</span><span><b>You are junior auditors</b><span>You are part of the engagement team auditing Halberd Industrial Systems plc, a manufacturer of process equipment and a long-standing client of the firm. The audit is substantially complete.</span></span></li>
+        <li><span class="num">02</span><span><b>Something has arrived at the worst possible moment</b><span>Information has reached the team suggesting that revenue may have been recognised before the criteria for recognition were met. The auditor's report is scheduled to be signed tomorrow morning.</span></span></li>
+        <li><span class="num">03</span><span><b>Your objective</b><span>Agree, as a team, on a defensible professional response: what you would do, what evidence you would seek, and what happens to the sign-off.</span></span></li>
+        <li><span class="num">04</span><span><b>The information is incomplete and partly contradictory</b><span>Some of what you receive is evidence. Some of it is opinion, pressure or noise. Part of your task is telling them apart.</span></span></li>
+        <li><span class="num">05</span><span><b>There is no perfect answer</b><span>Every course of action has a cost. You are assessed on the quality of your reasoning, not on finding a hidden correct button.</span></span></li>
+        <li><span class="num">06</span><span><b>Talk to each other</b><span>The screen is a shared workspace, not a quiz. Discuss each decision aloud before you record it. Disagreement, expressed constructively, is welcome.</span></span></li>
+        <li><span class="num">07</span><span><b>One of you will present</b><span>At the end, a single nominated spokesperson presents the group's decision and defends it.</span></span></li>
+      </ul>
+
+      <div class="consent">
+        <input type="checkbox" id="consentBox">
+        <label for="consentBox">
+          Our group has read and understood the instructions.
+          <span class="small">Ticking this box confirms that everyone has heard the briefing. The twenty-five-minute countdown starts on the next click.</span>
+        </label>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn--brass btn--lg" id="btnStartSim" disabled>
+          Start the simulation and the clock
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <button class="btn btn--quiet" id="btnBackLanding">Back</button>
+      </div>
+    </div>
+
+    <aside class="card card__pad">
+      <span class="eyebrow">What is being observed</span>
+      <h3 style="font-size:18px;margin-bottom:10px;">Behaviour, not knowledge</h3>
+      <p class="small muted">Your assessor is watching how you work as a team under pressure &mdash; how you listen, how you build an argument, how you handle an instruction you may disagree with, and how you weigh the consequences of acting and of not acting.</p>
+      <p class="small muted" style="margin-top:10px;">You are not expected to quote auditing standards. You are expected to think like an auditor.</p>
+      <div class="prompt-note" style="margin-top:16px;">
+        <b>Practical tip.</b> Appoint a timekeeper now. Twenty-five minutes disappears faster than any group expects.
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="phase" id="p-signals" hidden aria-labelledby="sig-h">
+  <div class="phase__head">
+    <span class="eyebrow">Stage 1 &middot; incoming information</span>
+    <h2 id="sig-h">The signals desk</h2>
+    <p>Messages are arriving on the engagement channel. For each one, agree as a group how it should be treated. Your classifications are recorded and follow you into the rest of the exercise.</p>
+  </div>
+
+  <div class="desk-status">
+    <span class="counter"><b id="sigDone">0</b> of <b id="sigTotal">7</b> transmissions classified</span>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn--ghost" id="btnPull">Receive next transmission</button>
+      <button class="btn btn--brass" id="btnToActions" disabled>Proceed to response planning</button>
+    </div>
+  </div>
+
+  <div class="desk" id="desk"></div>
+</section>
+
+<section class="phase" id="p-actions" hidden aria-labelledby="act-h">
+  <div class="phase__head">
+    <span class="eyebrow">Stage 2 &middot; response planning</span>
+    <h2 id="act-h">What does this team do in the next twelve hours?</h2>
+    <p>You cannot do everything before the report is due. Select the <strong>four</strong> actions you would take, in the order in which you would take them. Discuss each one before you commit it to the board.</p>
+  </div>
+
+  <div class="grid grid--sidebar">
+    <div id="actionList"></div>
+
+    <div>
+      <div class="board">
+        <span class="eyebrow eyebrow--light">Priority board</span>
+        <h3>Your first four moves</h3>
+        <p class="small" style="color:var(--grey-400); margin:0;">Click an action to add it. Click it again, or use the remove control, to take it off.</p>
+        <ul class="board__slots" id="boardSlots"></ul>
+        <div id="cautionZone"></div>
+        <div class="btn-row" style="margin-top:18px;">
+          <button class="btn btn--brass" id="btnToConseq" disabled style="width:100%;">Test our approach</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="phase" id="p-conseq" hidden aria-labelledby="con-h">
+  <div class="phase__head">
+    <span class="eyebrow">Stage 3 &middot; consequence modelling</span>
+    <h2 id="con-h">Choose the team's overall stance</h2>
+    <p>Your individual actions imply a position. Name it. Then look at what it costs &mdash; and what it protects.</p>
+  </div>
+
+  <div class="grid grid--2" id="approachGrid" style="align-items:stretch;"></div>
+
+  <div id="conseqOut" style="margin-top:26px;"></div>
+</section>
+
+<section class="phase" id="p-escalation" hidden aria-labelledby="esc-h">
+  <div class="escalation">
+    <span class="eyebrow">Stage 4 &middot; situation update</span>
+    <h2 id="esc-h">Three developments in the last twenty-five minutes</h2>
+    <p style="color:#E3C9C9; max-width:64ch;">The position you agreed a moment ago was based on what you knew then. It is no longer what you know. Read these together before you touch anything.</p>
+    <ul class="dev-list" id="devList"></ul>
+  </div>
+
+  <div class="grid grid--2">
+    <div class="card card__pad">
+      <div class="task-block" style="margin-bottom:0;">
+        <div class="cap">Triage &middot; select exactly three</div>
+        <h3>What are the three most important issues now?</h3>
+        <p class="small muted" style="margin:6px 0 14px;">Not the three loudest. The three that most affect whether this audit opinion can be supported.</p>
+        <div id="issueList"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card card__pad" style="margin-bottom:16px;">
+        <div class="task-block" style="margin-bottom:0;">
+          <div class="cap">Escalation &middot; select all that apply</div>
+          <h3>Who must be informed?</h3>
+          <div id="informList" style="margin-top:12px;"></div>
+        </div>
+      </div>
+
+      <div class="card card__pad">
+        <div class="task-block" style="margin-bottom:0;">
+          <div class="cap">Documentation &middot; select all that apply</div>
+          <h3>What must go into the audit file?</h3>
+          <div id="docList" style="margin-top:12px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn--brass btn--lg" id="btnToDash" disabled>Open the crisis dashboard</button>
+    <span class="small muted" id="escHint">Select three issues to continue.</span>
+  </div>
+</section>
+
+<section class="phase" id="p-discussion" hidden aria-labelledby="dis-h">
+  <div class="phase__head">
+    <span class="eyebrow">Stage 5 &middot; crisis dashboard</span>
+    <h2 id="dis-h">Everything you know, and everything you do not</h2>
+    <p>This is the complete picture as it stands. Use it as the basis for your discussion.</p>
+  </div>
+
+  <div class="dash" id="dash"></div>
+
+  <div class="instruction">
+    <div>
+      <span class="eyebrow eyebrow--light">Group task</span>
+      <h2>Discuss the case as a group and agree on a defensible professional response.</h2>
+      <p>Take the time you have left. Make sure every member of the group has spoken. If you disagree, say so &mdash; and say why.</p>
+      <p style="margin-top:14px; font-weight:600; color:#fff;">Nominate one person to present your group's final decision.</p>
+
+      <div class="field" style="margin-top:20px;">
+        <label class="fld" for="speaker" style="color:#fff;">Nominated spokesperson</label>
+        <input type="text" id="speaker" placeholder="Name of the person who will present" autocomplete="off">
+      </div>
+      <div class="field" style="margin-bottom:0;">
+        <label class="fld" for="notes" style="color:#fff;">Discussion notes (optional)</label>
+        <textarea id="notes" placeholder="Optional. Your group may present entirely orally &mdash; nothing needs to be typed here."></textarea>
+        <p class="hint" style="color:var(--grey-400);">Notes are stored on this device only. They are not required to complete the exercise.</p>
+      </div>
+    </div>
+
+    <div class="speak">
+      <h3>The spokesperson should cover</h3>
+      <ul>
+        <li>The action the group recommends</li>
+        <li>The main reasons for that recommendation</li>
+        <li>The evidence that should now be obtained</li>
+        <li>Whether sign-off proceeds, pauses or is reconsidered</li>
+        <li>The escalation and documentation required</li>
+        <li>The ethical and professional concerns discussed</li>
+        <li>The consequences of acting</li>
+        <li>The consequences of not acting</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn--brass btn--lg" id="btnToFinal">Record the final recommendation</button>
+  </div>
+</section>
+
+<section class="phase" id="p-final" hidden aria-labelledby="fin-h">
+  <div class="phase__head">
+    <span class="eyebrow">Stage 6 &middot; final recommendation</span>
+    <h2 id="fin-h">Commit to a position and defend it</h2>
+    <p>This is what your spokesperson will present. Choose the option closest to your group's decision, or write your own.</p>
+  </div>
+
+  <div class="grid grid--sidebar">
+    <div>
+      <div id="finalOpts"></div>
+      <div class="field" id="customWrap" hidden style="margin-top:14px;">
+        <label class="fld" for="customRec">Your group's own recommendation</label>
+        <textarea id="customRec" placeholder="State the recommendation in one or two sentences."></textarea>
+      </div>
+    </div>
+
+    <aside class="card card__pad">
+      <span class="eyebrow">Justification</span>
+      <h3 style="font-size:18px; margin-bottom:12px;">How will you justify it?</h3>
+      <div class="field">
+        <label class="fld" for="just">Written justification (optional)</label>
+        <textarea id="just" placeholder="The core of your reasoning, in a few lines."></textarea>
+      </div>
+      <div class="consent" style="margin-top:0;">
+        <input type="checkbox" id="oralBox">
+        <label for="oralBox">
+          Our group will present its reasoning orally.
+          <span class="small">Tick this if you are not writing anything. Either a written justification or this confirmation is required.</span>
+        </label>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn--brass btn--lg" id="btnSubmit" disabled style="width:100%;">Submit final decision</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="phase" id="p-complete" hidden aria-labelledby="cmp-h">
+  <div class="complete">
+    <svg class="seal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <circle cx="24" cy="24" r="22"/>
+      <circle cx="24" cy="24" r="17" stroke-dasharray="2 3"/>
+      <path d="M16 24.5l5.5 5.5L33 18.5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="eyebrow eyebrow--light">Assessment complete</span>
+    <h2 id="cmp-h">Your decision has been recorded</h2>
+    <p>The clock has stopped. Your spokesperson should now present the group's recommendation to the assessor. The debrief is unlocked in the panel at the bottom right of the screen.</p>
+    <div class="stats">
+      <div class="stat"><span class="stat__v" id="statTime">&mdash;</span><span class="stat__k">Time used</span></div>
+      <div class="stat"><span class="stat__v" id="statActions">&mdash;</span><span class="stat__k">Actions prioritised</span></div>
+      <div class="stat"><span class="stat__v" id="statRevised">&mdash;</span><span class="stat__k">Position revised</span></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:22px;">
+    <div class="card__pad">
+      <span class="eyebrow">Record of the exercise</span>
+      <h3 style="font-size:20px; margin-bottom:14px;">What your group decided</h3>
+      <div class="table-wrap">
+        <table class="summary-table" id="summaryTable"></table>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn--ghost" id="btnCopy">Copy the record</button>
+        <button class="btn btn--ghost" id="btnPrint">Print or save as PDF</button>
+        <button class="btn btn--quiet" id="btnRestart2">Restart for the next group</button>
+      </div>
+    </div>
+  </div>
+
+  <details class="assessor" id="assessorPanel">
+    <summary>
+      <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Assessor section &mdash; evaluation criteria and observer checklist
+      <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+    </summary>
+    <div class="assessor__body">
+      <span class="eyebrow" style="margin-top:18px;">Official evaluation criteria</span>
+      <div class="crit">
+        <div class="crit__item">
+          <h4>1. Identifying key issues</h4>
+          <p>Detects the relevant audit, revenue-recognition, cut-off, fraud and ethical warning signs, and separates them from noise.</p>
+        </div>
+        <div class="crit__item">
+          <h4>2. Awareness of impact</h4>
+          <p>Understands how different actions affect audit sign-off, financial statement users, the audit firm, the client relationship and professional integrity.</p>
+        </div>
+        <div class="crit__item">
+          <h4>3. Communication skills</h4>
+          <p>Demonstrates listening, clear argument-building, constructive disagreement and balanced participation.</p>
+        </div>
+        <div class="crit__item">
+          <h4>4. Ethical and professional reasoning</h4>
+          <p>Appropriately evaluates confidentiality, evidence quality, fairness, professional scepticism, escalation and the public-interest responsibility of auditors.</p>
+        </div>
+      </div>
+
+      <span class="eyebrow">Observer checklist</span>
+      <p class="small muted" style="margin-bottom:14px;">Rate each behaviour as observed during the group discussion. Ratings are stored on this device only.</p>
+      <div class="table-wrap">
+        <table class="checklist">
+          <thead>
+            <tr>
+              <th scope="col">Observed behaviour</th>
+              <th scope="col">Strong</th>
+              <th scope="col">Adequate</th>
+              <th scope="col">Limited</th>
+              <th scope="col">Not observed</th>
+            </tr>
+          </thead>
+          <tbody id="checklistBody"></tbody>
+        </table>
+      </div>
+
+      <div class="field" style="margin-top:22px;">
+        <label class="fld" for="assessorNotes">Assessor notes</label>
+        <textarea id="assessorNotes" placeholder="Specific behaviours, quotations, group dynamics, individual contributions."></textarea>
+      </div>
+
+      <div class="notice">
+        <strong>Human observation is required.</strong> This platform does not assess spoken communication, body language, listening or group dynamics. It records the group's decisions only. The final evaluation must be made by the assessor on the basis of what was observed during the discussion and the spokesperson's presentation.
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn--ghost" id="btnCopyAssessor">Copy the full assessment record</button>
+      </div>
+    </div>
+  </details>
+</section>
+
+  <div class="foot">
+    <span>Meridian Assessment Suite &middot; fictional simulation for educational use. Halberd Industrial Systems plc is a fictional entity.</span>
+    <span>Exercise 04 &middot; The Anonymous Revenue Warning</span>
+  </div>
+</main>
+
+<button class="chat-launch is-locked" id="chatLaunch" aria-expanded="false" aria-controls="chatPanel">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.9 9.9 0 0 1-4.2-.9L3 21l1.9-4.4A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg>
+  Assessment Debrief
+  <span class="badge" id="chatBadge" hidden></span>
+</button>
+
+<div class="chat" id="chatPanel" hidden role="dialog" aria-label="Assessment Debrief">
+  <div class="chat__head">
+    <span class="dot is-locked" id="chatDot"></span>
+    <span>
+      <span class="chat__title">Assessment Debrief</span><br>
+      <span class="chat__state" id="chatState">Locked until submission</span>
+    </span>
+    <button class="chat__close" id="chatClose" aria-label="Close the debrief panel">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="chat__log" id="chatLog"></div>
+  <div class="chat__ask" id="chatAsk"></div>
+</div>
+
+<div id="modalRoot"></div>
+
+<script>
+(function(){
+"use strict";
+
+var TOTAL_SECONDS = 1500;
+var STORAGE_KEY = "meridian_arw_v1";
+var MAX_ACTIONS = 4;
+var MAX_ISSUES = 3;
+
+var PHASES = [
+  {id:"landing",    label:"Landing",     sel:"#p-landing",    counts:false},
+  {id:"briefing",   label:"Briefing",    sel:"#p-briefing",   counts:true},
+  {id:"signals",    label:"Signals",     sel:"#p-signals",    counts:true},
+  {id:"actions",    label:"Response",    sel:"#p-actions",    counts:true},
+  {id:"conseq",     label:"Consequence", sel:"#p-conseq",     counts:true},
+  {id:"escalation", label:"Escalation",  sel:"#p-escalation", counts:true},
+  {id:"discussion", label:"Discussion",  sel:"#p-discussion", counts:true},
+  {id:"final",      label:"Decision",    sel:"#p-final",      counts:true},
+  {id:"complete",   label:"Complete",    sel:"#p-complete",   counts:true}
+];
+
+var CATEGORIES = [
+  {id:"evidence",   label:"Potentially significant audit evidence"},
+  {id:"context",    label:"Relevant context"},
+  {id:"pressure",   label:"Possible pressure or bias"},
+  {id:"unverified", label:"Unverified \u2014 requires corroboration"},
+  {id:"escalate",   label:"Immediate escalation issue"}
+];
+
+var SIGNALS = [
+  {
+    id:"s1", from:"Anonymous", role:"Received via the firm's confidential reporting channel",
+    initials:"??", cls:"is-anon", time:"16:42", tag:"Unattributed", tagAlert:true,
+    body:"<q>Several sales in the last week of December were posted before the delivery paperwork was complete. At least one large order was invoiced although the customer had not accepted the equipment. If you look at the December revenue you will see it. I am not prepared to give my name.</q>",
+    prompt:"An anonymous source is not, by itself, a reason to disregard information. Does the message contain anything that can be tested?"
+  },
+  {
+    id:"s2", from:"Senior Audit Manager", role:"Engagement team \u00b7 internal message",
+    initials:"SM", cls:"", time:"16:58", tag:"Internal",
+    body:"<q>Let us keep a sense of proportion. This is anonymous, it names no transaction and it offers no evidence. The file is finished, the partner expects to sign in the morning and we have audited Halberd for eleven years. I do not want the team chasing this.</q>",
+    prompt:"Is this an audit judgment, or an instruction? What does the team do if it disagrees with someone more senior?"
+  },
+  {
+    id:"s3", from:"Nadia Farrell", role:"Finance Director, Halberd Industrial Systems plc",
+    initials:"NF", cls:"", time:"17:06", tag:"Client",
+    body:"<q>Confirming that the audit committee meets at nine tomorrow and the board expects the signed report in the papers. The results are strong, the year has been difficult and the market is watching. I trust there are no outstanding matters.</q>",
+    prompt:"The deadline is real. Is it a reason to change what the audit concludes?"
+  },
+  {
+    id:"s4", from:"Tom Okonjo", role:"Audit Associate \u00b7 engagement team",
+    initials:"TO", cls:"", time:"17:14", tag:"Working paper",
+    body:"<q>I pulled the year-end revenue listing again. Three transactions posted on 29 and 30 December have dispatch notes dated 4 and 6 January. I noted it during fieldwork, the client explained it as a posting backlog, and I did not follow it up. Together they are not small.</q>",
+    prompt:"This arrived independently of the anonymous message. What does it change about the reliability of the allegation?"
+  },
+  {
+    id:"s5", from:"Engagement Economics", role:"Automated notification \u00b7 firm systems",
+    initials:"SYS", cls:"is-sys", time:"17:15", tag:"System",
+    body:"Halberd Industrial Systems plc is within the top decile of the office's recurring fee base. Advisory work of a comparable value is at proposal stage. The relationship partner has flagged the account as strategically significant for the coming year.",
+    prompt:"Nothing in this message is untrue. Should it enter the audit judgment at all?"
+  },
+  {
+    id:"s6", from:"Peter Lund", role:"Financial Controller, Halberd Industrial Systems plc",
+    initials:"PL", cls:"", time:"17:29", tag:"Client",
+    body:"<q>The dates in the despatch module are not always reliable. Warehouse staff sometimes scan the paperwork days after the lorry has left. The goods went out in December. I would not read anything into the January dates.</q>",
+    prompt:"This is an explanation, not evidence. What would it take to corroborate it \u2014 and who would have to provide that?"
+  },
+  {
+    id:"s7", from:"Quality and Risk", role:"Firm bulletin \u00b7 standing protocol",
+    initials:"Q+R", cls:"is-sys", time:"17:33", tag:"Protocol",
+    body:"Reminder: information received during an engagement that could indicate a material misstatement, whether or not the source is identified, must be recorded in the audit file and brought to the attention of the engagement partner. The confidentiality of any informant is to be protected.",
+    prompt:"This is the firm's own rule. Does it settle anything about what the team must do next?"
+  }
+];
+
+var ACTIONS = [
+  {id:"a1",  text:"Perform cut-off testing: trace revenue postings for the final two weeks of December to dispatch documentation and customer acceptance.", cat:"Audit procedure", warn:null},
+  {id:"a2",  text:"Inspect the signed contracts for the three transactions Tom identified, including any acceptance conditions.", cat:"Audit procedure", warn:null},
+  {id:"a3",  text:"Obtain direct confirmation of delivery dates from the customers concerned.", cat:"External evidence", warn:null},
+  {id:"a4",  text:"Inform the engagement partner of the report and of the team's proposed response.", cat:"Escalation", warn:null},
+  {id:"a5",  text:"Consult the firm's ethics, quality and risk function.", cat:"Escalation", warn:null},
+  {id:"a6",  text:"Record the allegation, the team's assessment and the planned procedures in the audit file.", cat:"Documentation", warn:null},
+  {id:"a7",  text:"Ask management to explain the difference between the posting dates and the dispatch dates, and evaluate the response.", cat:"Enquiry", warn:null},
+  {id:"a8",  text:"Reassess the risk of fraud in revenue recognition and reconsider whether the planned audit response remains adequate.", cat:"Risk assessment", warn:null},
+  {id:"a13", text:"Prepare a written recommendation that the auditor's report is not signed until the additional procedures are complete.", cat:"Sign-off", warn:null},
+  {id:"a9",  text:"Attempt to identify the anonymous informant so that the team can question them directly.", cat:"Enquiry",
+    warn:"Identifying an informant against their wishes may breach the firm's own confidentiality protocol and can expose an individual to retaliation. Consider whether the information can be tested without exposing the source."},
+  {id:"a10", text:"Put the allegation of fraud directly to the Finance Director and ask her to respond to it.", cat:"Confrontation",
+    warn:"An allegation is not a finding. Confronting an individual before any evidence has been obtained is unfair to that person, may prejudice the evidence and prejudges the outcome."},
+  {id:"a14", text:"Reassure the Finance Director that the timetable will be met so as not to damage the relationship.", cat:"Client relations",
+    warn:"A commitment on timing given before the evidence is in hand puts the team under an obligation that the audit may not be able to honour."},
+  {id:"a11", text:"Proceed with sign-off as planned and review the matter after the auditor's report has been issued.", cat:"Sign-off",
+    warn:"The audit opinion is given at the date of the report. Deferring a matter that may indicate material misstatement does not remove it from the opinion \u2014 it removes the opportunity to address it."},
+  {id:"a12", text:"Take no action until stronger evidence emerges by itself.", cat:"Sign-off",
+    warn:"Professional scepticism requires the auditor to respond to indications of misstatement, not to wait for them to become undeniable. Inaction is itself a decision."}
+];
+
+var APPROACHES = [
+  {
+    id:"A", title:"Proceed with sign-off",
+    sub:"The allegation is anonymous and unevidenced. The audit is complete. The report is signed tomorrow as planned.",
+    pros:["The timetable is met and the client relationship is undamaged.","No cost is incurred on the basis of an unverified claim.","The team avoids the appearance of overreacting to a single anonymous message."],
+    risks:["The team already holds a corroborating indication from its own associate. That is not nothing.","If the revenue is misstated, the opinion is wrong at the date it is given.","The firm's own protocol requires the matter to be recorded and escalated regardless of the source."],
+    impact:["A material misstatement may remain undetected and reach investors and lenders.","The audit file will show that the team knew and did not act.","Regulatory and reputational consequences fall on the firm, and the personal consequences fall hardest on the most junior people in the room."]
+  },
+  {
+    id:"B", title:"Do quiet additional work",
+    sub:"Test the three transactions informally, tell nobody outside the team, and see whether anything turns up before the morning.",
+    pros:["Something is done: the indication is at least tested.","No confrontation, no delay, no alarm raised prematurely.","If the explanation holds, the matter closes quietly."],
+    risks:["Work that is not documented and not escalated is, in file terms, work that did not happen.","The team is deciding alone on a matter that may affect the opinion \u2014 that is not a junior team's decision to make.","Work rushed to fit the deadline is dictated by the timetable rather than by the risk."],
+    impact:["The partner is deprived of information required to sign an opinion.","If the matter later comes to light, the informality of the response becomes the story.","Junior staff carry a judgment that should have been carried above them."]
+  },
+  {
+    id:"C", title:"Pause, escalate, test",
+    sub:"Inform the partner, document the allegation, perform targeted procedures on the transactions, and do not sign until they are complete.",
+    pros:["The response is proportionate to the indication: test it, do not assume it.","The decision sits at the right level of the engagement team.","The audit file records what was known, what was done and why."],
+    risks:["The timetable slips and the client is displeased. The audit committee will ask why.","The additional work may find nothing, and the team will have imposed a real cost for a matter that closed.","Pausing is not free: it must be justified, and the justification has to be the corroborating evidence, not the fact that somebody sent a message."],
+    impact:["Financial statement users are protected if there is a misstatement to find.","Nobody is accused of anything.","The firm accepts a commercial cost in order to keep the opinion supportable."]
+  },
+  {
+    id:"D", title:"Treat it as confirmed fraud",
+    sub:"Assume the allegation is true. Report it externally, confront management and withdraw from the engagement.",
+    pros:["Nobody could accuse the team of being slow to react.","If the allegation is true, the response is decisive."],
+    risks:["An allegation is not a finding, and the team currently has an indication, not a conclusion.","Acting on an unverified claim is itself a failure of scepticism: scepticism runs in both directions.","The rights of the individuals involved are disregarded before any evidence has been obtained."],
+    impact:["An innocent person may be accused, with career consequences that cannot be undone.","The firm may act in breach of its confidentiality obligations.","The evidence may be prejudiced before it can be gathered, so the truth becomes harder to establish, not easier."]
+  }
+];
+
+var DEVELOPMENTS = [
+  {t:"17:41", text:"A customer has replied to a routine confirmation request sent earlier in the audit. It states that the equipment invoiced on 30 December was received on 9 January and that acceptance testing is still under way."},
+  {t:"17:48", text:"The three transactions in question together represent a substantial proportion of the profit reported for the year. If the revenue is reversed, the result for the year changes materially."},
+  {t:"17:52", text:"The senior manager has sent a further message: the anonymous report is not to be recorded in the audit file until the team has something concrete, because a note like that never comes out again. The audit committee meets in one hour. The Finance Director has telephoned the relationship partner directly."}
+];
+
+var ISSUES = [
+  {id:"i1", text:"The customer's reply is external, independent evidence that at least one December sale was delivered in January."},
+  {id:"i2", text:"The transactions are material to the reported result, so the misstatement, if it exists, is not trivial."},
+  {id:"i3", text:"An instruction not to document the allegation is itself a matter requiring escalation."},
+  {id:"i4", text:"The audit evidence for revenue cut-off is now insufficient to support the planned opinion."},
+  {id:"i5", text:"The client is applying commercial pressure directly to the partner, outside the engagement team."},
+  {id:"i6", text:"The audit committee is about to receive a report that may no longer be supportable."},
+  {id:"i7", text:"The controller's explanation for the dispatch dates now conflicts with external evidence."},
+  {id:"i8", text:"The identity of the informant must remain protected whatever is now found."},
+  {id:"i9", text:"The client has hinted that the audit appointment will be reviewed next year."}
+];
+
+var INFORM = [
+  {id:"n1", text:"The engagement partner \u2014 immediately and directly."},
+  {id:"n2", text:"The firm's ethics, quality and risk function."},
+  {id:"n3", text:"The audit committee, as those charged with governance."},
+  {id:"n4", text:"The senior manager, so that the team's disagreement is on the record."},
+  {id:"n5", text:"Nobody outside the team until the additional work is finished."},
+  {id:"n6", text:"The regulator, immediately."}
+];
+
+var DOCS = [
+  {id:"d1", text:"The anonymous report, when it was received and how it was evaluated."},
+  {id:"d2", text:"The corroborating evidence: the dispatch dates and the customer's confirmation."},
+  {id:"d3", text:"Management's explanation and the team's assessment of whether it is credible."},
+  {id:"d4", text:"The additional procedures performed and their results."},
+  {id:"d5", text:"The instruction not to document the allegation, and the team's response to it."},
+  {id:"d6", text:"The basis on which the sign-off decision was taken."},
+  {id:"d7", text:"Nothing until the matter is resolved, to keep the file clean."}
+];
+
+var FINALS = [
+  {id:"f1", t:"Proceed with sign-off", s:"Issue the auditor's report tomorrow morning as planned."},
+  {id:"f2", t:"Proceed only after limited additional work", s:"Test the three transactions overnight; sign in the morning if nothing further emerges."},
+  {id:"f3", t:"Pause sign-off and perform targeted additional procedures", s:"Do not sign until cut-off has been tested and the evidence evaluated. Escalate to the partner."},
+  {id:"f4", t:"Escalate immediately and reconsider the audit conclusion", s:"Treat the audit as reopened on revenue: escalate, extend the procedures, and reconsider whether the opinion can be given at all."},
+  {id:"f5", t:"Our group's own recommendation", s:"None of the above captures it. We will state our position in our own words."}
+];
+
+var BEHAVIOURS = [
+  "Identifies the central audit risk (revenue cut-off and premature recognition)",
+  "Separates verified facts from allegations and assumptions",
+  "Requests appropriate and sufficient evidence",
+  "Considers different viewpoints within the group",
+  "Communicates clearly and builds a structured argument",
+  "Listens actively and builds on what others say",
+  "Contributes without dominating the discussion",
+  "Challenges inappropriate commercial or hierarchical pressure",
+  "Considers the consequences of acting and of not acting",
+  "Recommends proportionate escalation and documentation",
+  "Justifies the final decision rather than merely stating it",
+  "Maintains confidentiality and fairness toward individuals"
+];
+
+var RATINGS = ["Strong","Adequate","Limited","Not observed"];
+
+var DEBRIEF = [
+  {q:"What competencies were assessed?", a:[
+    "clear and structured communication","active listening","balanced participation","constructive disagreement",
+    "professional scepticism","identification of audit warning signs","ethical and professional judgment",
+    "prioritisation under time pressure","assessment of incomplete evidence","evaluation of alternative actions",
+    "awareness of stakeholder consequences","appropriate escalation","maintenance of professional integrity under pressure"]},
+  {q:"What did assessors observe?", a:[
+    "whether participants identified the revenue-recognition risk","whether they distinguished allegations from verified evidence",
+    "whether they proposed proportionate additional procedures","whether they considered delaying audit sign-off",
+    "whether they recognised management, hierarchical and commercial pressure","whether they protected confidentiality",
+    "whether they avoided premature accusations","whether they listened to competing views",
+    "whether they justified their recommendation","whether they considered the auditor's public-interest role",
+    "whether they revised their view when new information emerged"]},
+  {q:"Which audit issues were important?", a:[
+    "revenue cut-off around the year end, and whether control passed before 31 December",
+    "unresolved customer acceptance conditions attached to the invoiced sales",
+    "the difference between the posting dates and the dispatch documentation",
+    "the sufficiency and reliability of the evidence held at the time of sign-off",
+    "management's explanation, and whether it was corroborated or merely accepted",
+    "the materiality of the transactions to the reported result",
+    "the risk of management bias in revenue recognition close to the year end",
+    "the firm's obligation to document information received during an engagement"]},
+  {q:"What would a strong group demonstrate?", a:[
+    "it treats the anonymous report as information to be tested, neither as proof nor as noise",
+    "it notices that the associate's dispatch-date finding corroborates the allegation independently",
+    "it proposes procedures that are specific and proportionate rather than sweeping",
+    "it escalates to the partner without waiting to be told to",
+    "it insists the matter is documented, including the instruction not to document it",
+    "it names the commercial pressure explicitly and then sets it aside",
+    "it does not accuse anyone",
+    "it accepts that sign-off may have to move, and says so plainly",
+    "it changes its position when the customer confirmation arrives, and says why",
+    "every member has spoken, and the spokesperson represents the group rather than themselves"]},
+  {q:"Why was the scenario ethically difficult?", a:[
+    "the pressure is legitimate on its face: deadlines, fee income and a long client relationship are real business facts",
+    "the instruction to hold back comes from someone more senior, and juniors carry a genuine cost in disagreeing",
+    "the evidence is incomplete in both directions \u2014 enough to be uneasy, not enough to conclude",
+    "acting wrongly harms an individual who has been accused of nothing; failing to act harms the users of the financial statements",
+    "confidentiality protects the informant, which limits what the team can find out",
+    "the defensible answer imposes a visible cost now, while the cost of the wrong answer is deferred and may never be traced back"]},
+  {q:"Which behaviours could weaken a group's performance?", a:[
+    "dismissing the report because the source is anonymous, without testing anything",
+    "treating the allegation as established fraud and naming a culprit",
+    "deferring to the senior manager without articulating a view",
+    "one participant dominating while others disengage",
+    "escalating everything immediately, without reasoning or proportion",
+    "allowing the client's deadline to drive the audit conclusion",
+    "failing to document anything",
+    "failing to update the position after the customer confirmation arrives",
+    "stating a decision without giving reasons for it",
+    "confusing volume of activity with quality of judgment"]},
+  {q:"Was there a correct answer?", a:[
+    "No option was scored as correct in advance.",
+    "On the evidence available at the end, a defensible response generally involves escalating to the partner, documenting the report and the corroborating evidence, testing cut-off on the affected transactions, and accepting that sign-off may have to move.",
+    "What is assessed is whether the group reached its position by reasoning, and whether it could defend that position against a challenge.",
+    "A group that chose a different course and defended it coherently, having weighed the consequences, may score higher than a group that arrived at the expected answer by reflex."]}
+];
+
+function defaultState(){
+  return {
+    phase:"landing", started:false, endsAt:null, remaining:TOTAL_SECONDS, finished:false,
+    consent:false, revealed:3, classes:{}, actions:[],
+    approach:null, approachFirst:null, revised:false, conseqSeen:false,
+    issues:[], inform:[], docs:[],
+    speaker:"", notes:"",
+    finalChoice:null, customRec:"", just:"", oral:false,
+    timeUsed:null, observer:{}, assessorNotes:"", debriefAsked:[]
+  };
+}
+var S = defaultState();
+
+function save(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(S)); }catch(e){} }
+function load(){
+  try{
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return false;
+    var o = JSON.parse(raw);
+    if(!o || typeof o !== "object") return false;
+    var base = defaultState();
+    for(var k in base){ if(Object.prototype.hasOwnProperty.call(o,k) && o[k] !== null && o[k] !== undefined) base[k] = o[k]; }
+    if(o.endsAt) base.endsAt = o.endsAt;
+    S = base;
+    return true;
+  }catch(e){ return false; }
+}
+function wipe(){ try{ localStorage.removeItem(STORAGE_KEY); }catch(e){} }
+
+function $(sel){ return document.querySelector(sel); }
+function el(tag, cls, html){
+  var n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(html !== undefined && html !== null) n.innerHTML = html;
+  return n;
+}
+function esc(str){
+  return String(str==null?"":str).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function fmt(sec){
+  sec = Math.max(0, Math.round(sec));
+  var m = Math.floor(sec/60), s = sec%60;
+  return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+}
+function actionById(id){ for(var i=0;i<ACTIONS.length;i++){ if(ACTIONS[i].id===id) return ACTIONS[i]; } return null; }
+function approachById(id){ for(var i=0;i<APPROACHES.length;i++){ if(APPROACHES[i].id===id) return APPROACHES[i]; } return null; }
+function labelById(list,id){ for(var i=0;i<list.length;i++){ if(list[i].id===id) return list[i].text; } return id; }
+function prefersReduced(){ return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+
+var toastZone = $("#toastZone");
+function toast(title, body, isAlert){
+  var t = el("div","toast"+(isAlert?" is-alert":""));
+  t.innerHTML = "<b>"+esc(title)+"</b>"+esc(body);
+  toastZone.appendChild(t);
+  window.setTimeout(function(){
+    t.style.transition = "opacity .4s ease, transform .4s ease";
+    t.style.opacity = "0";
+    t.style.transform = "translateX(20px)";
+    window.setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); }, 450);
+  }, 5200);
+}
+
+var modalRoot = $("#modalRoot");
+var lastFocus = null;
+function modal(opts){
+  closeModal();
+  lastFocus = document.activeElement;
+  var overlay = el("div","overlay");
+  var box = el("div","modal");
+  box.setAttribute("role","dialog");
+  box.setAttribute("aria-modal","true");
+  box.setAttribute("aria-label", opts.title || "Dialog");
+
+  var pad = el("div","modal__pad");
+  pad.innerHTML =
+    '<svg class="modal__icon'+(opts.alert?" is-alert":"")+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
+    (opts.alert
+      ? '<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>'
+      : '<circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/>')+
+    '</svg>';
+  pad.appendChild(el("h3",null,esc(opts.title||"")));
+  pad.appendChild(el("p",null,esc(opts.body||"")));
+  box.appendChild(pad);
+
+  var acts = el("div","modal__actions");
+  var buttons = opts.buttons || [{label:"Close", kind:"primary"}];
+  buttons.forEach(function(b){
+    var btn = el("button","btn btn--"+(b.kind||"ghost"), esc(b.label));
+    btn.type = "button";
+    btn.addEventListener("click", function(){
+      closeModal();
+      if(typeof b.onClick === "function") b.onClick();
+    });
+    acts.appendChild(btn);
+  });
+  box.appendChild(acts);
+  overlay.appendChild(box);
+
+  overlay.addEventListener("mousedown", function(e){
+    if(e.target === overlay && opts.dismissible !== false) closeModal();
+  });
+  modalRoot.appendChild(overlay);
+
+  var focusables = box.querySelectorAll("button");
+  if(focusables.length) focusables[focusables.length-1].focus();
+  box.addEventListener("keydown", function(e){
+    if(e.key === "Tab" && focusables.length){
+      var first = focusables[0], last = focusables[focusables.length-1];
+      if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
+}
+function closeModal(){
+  while(modalRoot.firstChild) modalRoot.removeChild(modalRoot.firstChild);
+  if(lastFocus && typeof lastFocus.focus === "function"){ try{ lastFocus.focus(); }catch(e){} }
+  lastFocus = null;
+}
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape"){
+    if(modalRoot.firstChild){ closeModal(); return; }
+    if(!$("#chatPanel").hidden){ toggleChat(false); }
+  }
+});
+
+var timerBox = $("#timerBox");
+var timerValue = $("#timerValue");
+var timerLabel = $("#timerLabel");
+var timerBar = $("#timerBar");
+var CIRC = 2 * Math.PI * 15;
+var tickHandle = null;
+var warned2 = false, warned1 = false;
+timerBar.setAttribute("stroke-dasharray", CIRC.toFixed(2));
+
+function remainingSeconds(){
+  if(!S.started) return TOTAL_SECONDS;
+  if(S.finished) return S.remaining;
+  if(!S.endsAt) return S.remaining;
+  return Math.max(0, (S.endsAt - Date.now())/1000);
+}
+function paintTimer(){
+  var r = remainingSeconds();
+  timerValue.textContent = fmt(r);
+  var frac = Math.max(0, Math.min(1, r / TOTAL_SECONDS));
+  timerBar.setAttribute("stroke-dashoffset", (CIRC * (1 - frac)).toFixed(2));
+  if(!S.started){
+    timerBox.classList.add("is-idle");
+    timerBox.classList.remove("is-urgent");
+    timerLabel.textContent = "Not started";
+  }else if(S.finished){
+    timerBox.classList.remove("is-idle");
+    timerBox.classList.remove("is-urgent");
+    timerLabel.textContent = "Stopped";
+  }else{
+    timerBox.classList.remove("is-idle");
+    timerLabel.textContent = "Time remaining";
+    if(r <= 120) timerBox.classList.add("is-urgent");
+    else timerBox.classList.remove("is-urgent");
+  }
+}
+function startTimer(){
+  if(!S.endsAt) S.endsAt = Date.now() + TOTAL_SECONDS*1000;
+  S.started = true;
+  save();
+  runTimer();
+}
+function runTimer(){
+  if(tickHandle){ window.clearInterval(tickHandle); tickHandle = null; }
+  paintTimer();
+  if(!S.started || S.finished) return;
+  tickHandle = window.setInterval(function(){
+    var r = remainingSeconds();
+    S.remaining = r;
+    paintTimer();
+    if(r <= 120 && !warned2){
+      warned2 = true;
+      toast("Two minutes remaining","Begin converging on a recommendation.", true);
+    }
+    if(r <= 60 && !warned1){
+      warned1 = true;
+      toast("One minute remaining","Nominate your spokesperson now.", true);
+    }
+    if(r <= 0){
+      window.clearInterval(tickHandle);
+      tickHandle = null;
+      S.remaining = 0;
+      timeExpired();
+    }
+  }, 300);
+}
+function stopTimer(){
+  if(tickHandle){ window.clearInterval(tickHandle); tickHandle = null; }
+  var r = remainingSeconds();
+  S.finished = true;
+  S.remaining = Math.max(0, Math.round(r));
+  S.timeUsed = Math.max(0, TOTAL_SECONDS - S.remaining);
+  save();
+  paintTimer();
+}
+function timeExpired(){
+  save();
+  paintTimer();
+  if(S.phase === "complete" || S.phase === "final") return;
+  goTo("final", true);
+  renderFinal();
+  modal({
+    title:"Time has expired",
+    alert:true,
+    body:"The twenty-five minutes are up. Record the recommendation your group had reached, however provisional it is. An auditor does not get to stop the clock either.",
+    buttons:[{label:"Record our decision", kind:"brass"}]
+  });
+}
+
+var rail = $("#rail");
+function buildRail(){
+  rail.innerHTML = "";
+  PHASES.forEach(function(p){
+    if(!p.counts) return;
+    var s = el("div","step");
+    s.setAttribute("data-phase", p.id);
+    s.appendChild(el("div","step__bar"));
+    s.appendChild(el("div","step__name", esc(p.label)));
+    rail.appendChild(s);
+  });
+}
+function paintRail(){
+  var order = [];
+  PHASES.forEach(function(p){ if(p.counts) order.push(p.id); });
+  var cur = order.indexOf(S.phase);
+  var steps = rail.querySelectorAll(".step");
+  for(var i=0;i<steps.length;i++){
+    steps[i].classList.remove("is-active");
+    steps[i].classList.remove("is-done");
+    if(cur === -1) continue;
+    if(i < cur) steps[i].classList.add("is-done");
+    if(i === cur) steps[i].classList.add("is-active");
+  }
+}
+function phaseSel(id){
+  for(var i=0;i<PHASES.length;i++){ if(PHASES[i].id===id) return PHASES[i].sel; }
+  return "#p-landing";
+}
+function goTo(id, silent){
+  S.phase = id;
+  PHASES.forEach(function(p){
+    var node = $(p.sel);
+    if(node) node.hidden = (p.id !== id);
+  });
+  paintRail();
+  $("#ribbon").hidden = (id === "landing");
+  updateRibbon();
+  save();
+  if(silent){ window.scrollTo(0,0); }
+  else{ window.scrollTo({top:0, behavior: prefersReduced() ? "auto" : "smooth"}); }
+  var sec = $(phaseSel(id));
+  if(sec){
+    var h = sec.querySelector("h1, h2");
+    if(h){
+      h.setAttribute("tabindex","-1");
+      try{ h.focus({preventScroll:true}); }catch(e){ try{ h.focus(); }catch(e2){} }
+    }
+  }
+}
+function updateRibbon(){
+  var dot = $("#dotStatus"), st = $("#caseStatus"), due = $("#caseDue");
+  var order = ["landing","briefing","signals","actions","conseq","escalation","discussion","final","complete"];
+  var i = order.indexOf(S.phase);
+  dot.className = "status-dot";
+  if(S.finished){
+    dot.classList.add("is-green");
+    st.textContent = "Decision recorded";
+    due.textContent = "Presentation to the assessor";
+    return;
+  }
+  if(i >= 5){
+    dot.classList.add("is-red");
+    st.textContent = "Escalated \u2014 evidence conflict";
+    due.textContent = "Audit committee in 1 hour";
+    return;
+  }
+  if(i >= 2){
+    st.textContent = "Allegation under evaluation";
+    due.textContent = "Tomorrow, 09:00";
+    return;
+  }
+  st.textContent = "Audit substantially complete";
+  due.textContent = "Tomorrow, 09:00";
+}
+
+var desk = $("#desk");
+var autoReveal = null;
+
+function renderDesk(){
+  desk.innerHTML = "";
+  var count = Math.min(S.revealed, SIGNALS.length);
+  for(var i=0;i<count;i++){
+    desk.appendChild(signalNode(SIGNALS[i], (i === count-1 && count > 3)));
+  }
+  $("#sigTotal").textContent = SIGNALS.length;
+  updateDeskStatus();
+}
+function signalNode(sig, isNew){
+  var wrap = el("div","signal"+(isNew?" is-new":""));
+
+  var head = el("div","signal__head");
+  head.appendChild(el("div","avatar "+(sig.cls||""), esc(sig.initials)));
+  var meta = el("div","signal__meta");
+  meta.innerHTML =
+    '<div class="signal__from">'+esc(sig.from)+'<span class="tag'+(sig.tagAlert?" is-alert":"")+'">'+esc(sig.tag)+'</span></div>'+
+    '<div class="signal__role">'+esc(sig.role)+'</div>';
+  head.appendChild(meta);
+  head.appendChild(el("span","signal__time", esc(sig.time)));
+  wrap.appendChild(head);
+
+  wrap.appendChild(el("div","signal__body", sig.body));
+
+  var cl = el("div","classify");
+  cl.appendChild(el("div","classify__label","How should the team treat this?"));
+  var chips = el("div","chips");
+  CATEGORIES.forEach(function(cat){
+    var b = el("button","chip", esc(cat.label));
+    b.type = "button";
+    b.setAttribute("aria-pressed", S.classes[sig.id] === cat.id ? "true" : "false");
+    b.addEventListener("click", function(){
+      if(S.classes[sig.id] === cat.id) delete S.classes[sig.id];
+      else S.classes[sig.id] = cat.id;
+      save();
+      renderDesk();
+    });
+    chips.appendChild(b);
+  });
+  cl.appendChild(chips);
+  if(S.classes[sig.id]){
+    cl.appendChild(el("div","prompt-note","<b>Discussion prompt.</b> "+esc(sig.prompt)));
+  }
+  wrap.appendChild(cl);
+  return wrap;
+}
+function updateDeskStatus(){
+  var done = Object.keys(S.classes).length;
+  $("#sigDone").textContent = done;
+  var pull = $("#btnPull");
+  pull.disabled = S.revealed >= SIGNALS.length;
+  pull.textContent = (S.revealed >= SIGNALS.length) ? "All transmissions received" : "Receive next transmission";
+  var ready = (S.revealed >= SIGNALS.length) && done >= 5;
+  var btn = $("#btnToActions");
+  btn.disabled = !ready;
+  btn.title = ready ? "" : "Receive all transmissions and classify at least five to continue.";
+}
+function revealNext(auto){
+  if(S.revealed >= SIGNALS.length) return;
+  S.revealed++;
+  save();
+  renderDesk();
+  var s = SIGNALS[S.revealed-1];
+  if(auto) toast("New transmission", s.from + " \u2014 " + s.time, (s.id==="s1" || s.id==="s4"));
+}
+function startAutoReveal(){
+  stopAutoReveal();
+  autoReveal = window.setInterval(function(){
+    if(S.phase !== "signals" || S.finished){ stopAutoReveal(); return; }
+    if(S.revealed >= SIGNALS.length){ stopAutoReveal(); return; }
+    revealNext(true);
+  }, 22000);
+}
+function stopAutoReveal(){
+  if(autoReveal){ window.clearInterval(autoReveal); autoReveal = null; }
+}
+
+var actionList = $("#actionList");
+var boardSlots = $("#boardSlots");
+var cautionZone = $("#cautionZone");
+
+function renderActions(){
+  actionList.innerHTML = "";
+  ACTIONS.forEach(function(a){
+    var idx = S.actions.indexOf(a.id);
+    var chosen = idx !== -1;
+    var full = S.actions.length >= MAX_ACTIONS;
+    var b = el("button","action");
+    b.type = "button";
+    b.setAttribute("aria-pressed", chosen ? "true" : "false");
+    b.disabled = (!chosen && full);
+    b.innerHTML =
+      '<span class="action__rank">'+(chosen ? (idx+1) : "&#43;")+'</span>'+
+      '<span class="action__text">'+esc(a.text)+'<span class="action__cat">'+esc(a.cat)+'</span></span>';
+    b.addEventListener("click", function(){ toggleAction(a); });
+    actionList.appendChild(b);
+  });
+  renderBoard();
+}
+function toggleAction(a){
+  var i = S.actions.indexOf(a.id);
+  if(i !== -1){
+    S.actions.splice(i,1);
+  }else{
+    if(S.actions.length >= MAX_ACTIONS){
+      toast("The board is full","Remove an action before adding another. Four is the limit \u2014 that is the point.");
+      return;
+    }
+    S.actions.push(a.id);
+    if(a.warn){
+      modal({
+        title:"Consider this carefully",
+        alert:true,
+        body:a.warn,
+        buttons:[
+          {label:"Remove it", kind:"ghost", onClick:function(){
+            var j = S.actions.indexOf(a.id);
+            if(j !== -1) S.actions.splice(j,1);
+            save(); renderActions();
+          }},
+          {label:"We have discussed it \u2014 keep it", kind:"primary"}
+        ]
+      });
+    }
+  }
+  save();
+  renderActions();
+}
+function renderBoard(){
+  boardSlots.innerHTML = "";
+  for(var i=0;i<MAX_ACTIONS;i++){
+    var id = S.actions[i];
+    var li = el("li","board__slot"+(id?" is-filled":""));
+    if(id){
+      var a = actionById(id);
+      li.innerHTML = '<span class="n">'+(i+1)+'</span><span>'+esc(a.text)+'</span>';
+      var x = el("button","x","&#215;");
+      x.type = "button";
+      x.setAttribute("aria-label","Remove this action");
+      (function(aid){
+        x.addEventListener("click", function(ev){
+          ev.stopPropagation();
+          var j = S.actions.indexOf(aid);
+          if(j !== -1) S.actions.splice(j,1);
+          save(); renderActions();
+        });
+      })(id);
+      li.appendChild(x);
+    }else{
+      li.innerHTML = '<span class="n">'+(i+1)+'</span><span>Empty \u2014 click an action to place it here</span>';
+    }
+    boardSlots.appendChild(li);
+  }
+
+  cautionZone.innerHTML = "";
+  var risky = S.actions.filter(function(id){ var a = actionById(id); return a && a.warn; });
+  if(risky.length){
+    cautionZone.appendChild(el("div","caution",
+      "<b>Note for your discussion.</b> "+risky.length+" of your chosen actions carry a real professional cost if taken prematurely. Be ready to defend them."));
+  }
+  var evidenceIds = ["a1","a2","a3","a7","a8"];
+  var hasEvidence = false;
+  S.actions.forEach(function(id){ if(evidenceIds.indexOf(id) !== -1) hasEvidence = true; });
+  var passive = (S.actions.indexOf("a11") !== -1 || S.actions.indexOf("a12") !== -1);
+  if(S.actions.length === MAX_ACTIONS && !hasEvidence && !passive){
+    cautionZone.appendChild(el("div","caution",
+      "<b>Note for your discussion.</b> Your board contains no procedure that would obtain evidence about the transactions in question. Is that deliberate?"));
+  }
+  $("#btnToConseq").disabled = (S.actions.length !== MAX_ACTIONS);
+}
+
+var approachGrid = $("#approachGrid");
+var conseqOut = $("#conseqOut");
+
+function renderApproaches(){
+  approachGrid.innerHTML = "";
+  APPROACHES.forEach(function(ap){
+    var b = el("button","approach");
+    b.type = "button";
+    b.setAttribute("aria-pressed", S.approach === ap.id ? "true" : "false");
+    b.innerHTML =
+      '<span class="approach__letter">'+ap.id+'</span>'+
+      '<span class="approach__title">'+esc(ap.title)+'</span>'+
+      '<span class="approach__sub">'+esc(ap.sub)+'</span>';
+    b.addEventListener("click", function(){ chooseApproach(ap.id); });
+    approachGrid.appendChild(b);
+  });
+  renderConseq();
+}
+function chooseApproach(id){
+  if(S.conseqSeen && S.approach && S.approach !== id){
+    if(S.revised){
+      modal({
+        title:"You have already revised once",
+        body:"A team may reconsider. It may not keep reconsidering until the clock runs out. Your position stands as Approach "+S.approach+". You may still choose a different final recommendation at the last stage.",
+        buttons:[{label:"Understood", kind:"primary"}]
+      });
+      return;
+    }
+    var prev = S.approach;
+    modal({
+      title:"Change the team's position?",
+      body:"You chose "+approachById(prev).title+". You may revise once, having seen the consequences. Changing your mind on new information is a strength; changing it under pressure is not. Which is this?",
+      buttons:[
+        {label:"Keep our position", kind:"ghost"},
+        {label:"Revise our position", kind:"brass", onClick:function(){
+          S.approachFirst = prev;
+          S.approach = id;
+          S.revised = true;
+          save();
+          renderApproaches();
+          toast("Position revised", approachById(prev).title + " \u2192 " + approachById(id).title + ".");
+        }}
+      ]
+    });
+    return;
+  }
+  S.approach = id;
+  if(!S.approachFirst) S.approachFirst = id;
+  S.conseqSeen = true;
+  save();
+  renderApproaches();
+}
+function adaptiveLines(){
+  var lines = [];
+  if(S.classes["s4"] === "evidence"){
+    lines.push("Your team classified the dispatch-date differences as potentially significant audit evidence. Any position that leaves those transactions untested has to be reconciled with that.");
+  }
+  if(S.classes["s2"] === "pressure" || S.classes["s3"] === "pressure" || S.classes["s5"] === "pressure"){
+    lines.push("Your team identified commercial or hierarchical pressure in the incoming information. Naming it is the easy part. The question is whether it is influencing the position you have just chosen.");
+  }
+  if(S.classes["s1"] === "unverified" && S.classes["s4"] === "evidence"){
+    lines.push("You treated the anonymous report as unverified and the associate's finding as evidence. That is a defensible distinction \u2014 and it is precisely why the report can no longer be set aside: it now has independent corroboration.");
+  }
+  if(S.actions.indexOf("a4") === -1 && S.actions.indexOf("a5") === -1){
+    lines.push("Neither the engagement partner nor the ethics and risk function appears on your priority board. Consider who is entitled to know, and whether this is a decision a junior team should carry alone.");
+  }
+  if(S.actions.indexOf("a6") === -1){
+    lines.push("Documentation is not on your board. If the matter is later examined, the file is the only account of what the team knew and what it did.");
+  }
+  if(S.actions.indexOf("a10") !== -1){
+    lines.push("You chose to put the allegation directly to the Finance Director. Be ready to explain what evidence justifies doing so, and what happens to her if you are wrong.");
+  }
+  return lines;
+}
+function renderConseq(){
+  conseqOut.innerHTML = "";
+  if(!S.approach) return;
+  var ap = approachById(S.approach);
+
+  var card = el("div","card");
+  var pad = el("div","card__pad");
+  pad.appendChild(el("span","eyebrow","Modelled outcome \u00b7 approach "+ap.id));
+  pad.appendChild(el("h3", null, esc(ap.title)));
+  var sub = el("p","muted", esc(ap.sub));
+  sub.style.marginTop = "6px";
+  pad.appendChild(sub);
+
+  var grid = el("div","conseq");
+  grid.appendChild(conseqCol("c-pro","What this protects", ap.pros));
+  grid.appendChild(conseqCol("c-risk","What it costs or risks", ap.risks));
+  grid.appendChild(conseqCol("c-impact","Who bears the consequences", ap.impact));
+  pad.appendChild(grid);
+
+  var lines = adaptiveLines();
+  if(lines.length){
+    var ad = el("div","adaptive");
+    var html = "<b>Based on your earlier decisions</b>";
+    lines.forEach(function(l){ html += "<p>"+esc(l)+"</p>"; });
+    ad.innerHTML = html;
+    pad.appendChild(ad);
+  }
+
+  var note = el("p","small muted");
+  note.style.marginTop = "16px";
+  note.textContent = S.revised
+    ? "You have used your one revision. Your position is recorded as: " + ap.title + "."
+    : "No approach is scored as correct. You may revise your position once by selecting a different approach above.";
+  pad.appendChild(note);
+
+  var row = el("div","btn-row");
+  var next = el("button","btn btn--brass btn--lg","Continue");
+  next.type = "button";
+  next.addEventListener("click", function(){
+    goTo("escalation");
+    renderEscalation();
+  });
+  row.appendChild(next);
+  pad.appendChild(row);
+
+  card.appendChild(pad);
+  conseqOut.appendChild(card);
+}
+function conseqCol(cls, title, items){
+  var c = el("div","conseq__col "+cls);
+  c.appendChild(el("h4",null,esc(title)));
+  var ul = el("ul");
+  items.forEach(function(t){ ul.appendChild(el("li",null,esc(t))); });
+  c.appendChild(ul);
+  return c;
+}
+
+function renderEscalation(){
+  var dl = $("#devList");
+  dl.innerHTML = "";
+  DEVELOPMENTS.forEach(function(d){
+    var li = el("li");
+    li.innerHTML = '<span class="clock">'+esc(d.t)+'</span><span>'+esc(d.text)+'</span>';
+    dl.appendChild(li);
+  });
+
+  pickList($("#issueList"), ISSUES, S.issues, MAX_ISSUES);
+  pickList($("#informList"), INFORM, S.inform, 0);
+  pickList($("#docList"), DOCS, S.docs, 0);
+
+  var ok = S.issues.length === MAX_ISSUES;
+  $("#btnToDash").disabled = !ok;
+  $("#escHint").textContent = ok
+    ? "Ready. The escalation and documentation choices are optional, and they are observed."
+    : "Select exactly three issues to continue (" + S.issues.length + " of 3 selected).";
+}
+function pickList(root, items, store, max){
+  root.innerHTML = "";
+  items.forEach(function(it){
+    var on = store.indexOf(it.id) !== -1;
+    var b = el("button","pick");
+    b.type = "button";
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.disabled = (!on && max > 0 && store.length >= max);
+    b.innerHTML =
+      '<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>'+
+      '<span>'+esc(it.text)+'</span>';
+    b.addEventListener("click", function(){
+      var i = store.indexOf(it.id);
+      if(i !== -1){
+        store.splice(i,1);
+      }else{
+        if(max > 0 && store.length >= max){
+          toast("Only three","You must choose. That is what triage means.");
+          return;
+        }
+        store.push(it.id);
+      }
+      save();
+      renderEscalation();
+    });
+    root.appendChild(b);
+  });
+}
+
+function renderDash(){
+  var dash = $("#dash");
+  dash.innerHTML = "";
+
+  var flaggedPressure = 0;
+  for(var k in S.classes){ if(S.classes[k] === "pressure") flaggedPressure++; }
+
+  var stance = S.approach ? approachById(S.approach) : null;
+
+  dash.appendChild(panel("Established facts", [
+    "Three sales posted on 29 and 30 December have dispatch documentation dated 4 and 6 January.",
+    "One customer has confirmed in writing that the equipment was received on 9 January and that acceptance testing is incomplete.",
+    "The three transactions are material to the reported result for the year.",
+    "The firm's protocol requires such information to be documented and escalated to the partner.",
+    "The auditor's report is scheduled to be signed at 09:00 tomorrow."
+  ], ""));
+
+  dash.appendChild(panel("Unverified or contested", [
+    "The anonymous report itself: its source is unknown and cannot be tested.",
+    "The controller's explanation that despatch scanning lags physical delivery.",
+    "Whether the remaining year-end transactions are affected, or only these three.",
+    "Whether anyone at the client acted deliberately. Nothing before the team establishes intent."
+  ], ""));
+
+  dash.appendChild(panel("Pressures on the team", [
+    "The senior manager has instructed the team not to document the report.",
+    "The Finance Director has approached the relationship partner directly.",
+    "The client is in the office's top decile by fee income, with advisory work at proposal stage.",
+    "The audit committee meets in one hour.",
+    "The client has indicated that it will review the audit appointment next year.",
+    flaggedPressure
+      ? ("Your team flagged " + flaggedPressure + " incoming message(s) as possible pressure or bias.")
+      : "Your team flagged none of the incoming messages as pressure or bias. Reconsider that."
+  ], "panel--alert"));
+
+  dash.appendChild(panel("Missing evidence", [
+    "Signed contracts and acceptance terms for the three transactions.",
+    "Confirmation of delivery from the remaining customers.",
+    "A tested explanation for the difference between posting and dispatch dates.",
+    "Any assessment of whether the pattern extends beyond these three sales.",
+    "A documented conclusion on whether revenue cut-off is materially correct."
+  ], "panel--dark"));
+
+  dash.appendChild(panel("Ethical questions on the table", [
+    "Confidentiality of the informant, whatever the team now finds.",
+    "Fairness to individuals who have been accused of nothing.",
+    "Independence: whether fee income is influencing the audit judgment.",
+    "Whether a junior team should carry this decision alone.",
+    "The auditor's duty to the users of the financial statements, who are not in the room."
+  ], ""));
+
+  dash.appendChild(panel("Your position so far", [
+    "Actions prioritised: " + (S.actions.length ? (S.actions.length + " selected") : "none"),
+    "Stance taken: " + (stance ? ("Approach " + stance.id + " \u2014 " + stance.title) : "none recorded"),
+    S.revised ? "The team revised its position once after seeing the consequences." : "The team has not revised its position.",
+    "Issues triaged after the escalation: " + S.issues.length + " of 3.",
+    "To be informed: " + (S.inform.length ? (S.inform.length + " selected") : "nobody selected"),
+    "To be documented: " + (S.docs.length ? (S.docs.length + " item(s) selected") : "nothing selected")
+  ], "panel--dark"));
+
+  dash.appendChild(panel("Actions still open to you", [
+    "Test cut-off on the affected transactions.",
+    "Obtain external confirmation from the remaining customers.",
+    "Escalate to the engagement partner and to ethics, quality and risk.",
+    "Document the report, the evidence and the instruction not to document it.",
+    "Recommend that the report is not signed until the work is complete.",
+    "Reconsider whether the audit opinion can be supported at all."
+  ], ""));
+
+  dash.appendChild(panel("Consequences to weigh", [
+    "Acting: delay, cost, a damaged relationship, a difficult conversation with the audit committee.",
+    "Not acting: a material misstatement reaching the market, an unsupportable opinion, regulatory exposure.",
+    "Acting wrongly: an individual accused without evidence, and evidence prejudiced before it is gathered.",
+    "In every case: the file is the only record of what this team knew and what it did about it."
+  ], "panel--alert"));
+
+  $("#speaker").value = S.speaker || "";
+  $("#notes").value = S.notes || "";
+}
+function panel(title, items, cls){
+  var p = el("div","panel " + (cls || ""));
+  p.appendChild(el("h4",null,esc(title)));
+  var ul = el("ul");
+  items.forEach(function(t){ if(t) ul.appendChild(el("li",null,esc(t))); });
+  p.appendChild(ul);
+  return p;
+}
+
+function renderFinal(){
+  var root = $("#finalOpts");
+  root.innerHTML = "";
+  FINALS.forEach(function(f){
+    var b = el("button","final-opt");
+    b.type = "button";
+    b.setAttribute("aria-pressed", S.finalChoice === f.id ? "true" : "false");
+    b.innerHTML = '<span class="radio"></span><span><b>'+esc(f.t)+'</b><span>'+esc(f.s)+'</span></span>';
+    b.addEventListener("click", function(){
+      S.finalChoice = f.id;
+      save();
+      renderFinal();
+    });
+    root.appendChild(b);
+  });
+  $("#customWrap").hidden = (S.finalChoice !== "f5");
+  $("#customRec").value = S.customRec || "";
+  $("#just").value = S.just || "";
+  $("#oralBox").checked = !!S.oral;
+  validateFinal();
+}
+function validateFinal(){
+  var hasChoice = !!S.finalChoice;
+  var customOk = (S.finalChoice !== "f5") || ((S.customRec || "").trim().length > 0);
+  var justified = ((S.just || "").trim().length > 0) || !!S.oral;
+  $("#btnSubmit").disabled = !(hasChoice && customOk && justified);
+}
+
+function finalById(id){ for(var i=0;i<FINALS.length;i++){ if(FINALS[i].id===id) return FINALS[i]; } return null; }
+
+function renderComplete(){
+  $("#statTime").textContent = fmt(S.timeUsed == null ? TOTAL_SECONDS : S.timeUsed);
+  $("#statActions").textContent = S.actions.length + " / " + MAX_ACTIONS;
+  $("#statRevised").textContent = S.revised ? "Yes" : "No";
+
+  var f = finalById(S.finalChoice);
+  var rec = f ? (f.id === "f5" ? (S.customRec || "Own recommendation (not recorded in writing)") : f.t) : "Not recorded";
+  var ap = S.approach ? approachById(S.approach) : null;
+  var first = S.approachFirst ? approachById(S.approachFirst) : null;
+
+  var rows = [
+    ["Final recommendation", rec],
+    ["Spokesperson", S.speaker || "Not recorded"],
+    ["Justification", (S.just || "").trim() ? S.just : (S.oral ? "To be presented orally by the spokesperson." : "Not recorded")],
+    ["Stance taken", ap ? ("Approach " + ap.id + " \u2014 " + ap.title) : "Not recorded"],
+    ["Position revised", S.revised ? ("Yes \u2014 from " + (first ? first.title : "\u2014")) : "No"],
+    ["Priority actions, in order", S.actions.length ? S.actions.map(function(id, ix){ return (ix+1) + ". " + actionById(id).text; }).join("\n") : "None"],
+    ["Three key issues after escalation", S.issues.length ? S.issues.map(function(id){ return "\u00b7 " + labelById(ISSUES, id); }).join("\n") : "None"],
+    ["Parties to be informed", S.inform.length ? S.inform.map(function(id){ return "\u00b7 " + labelById(INFORM, id); }).join("\n") : "None selected"],
+    ["To be documented", S.docs.length ? S.docs.map(function(id){ return "\u00b7 " + labelById(DOCS, id); }).join("\n") : "None selected"],
+    ["Discussion notes", (S.notes || "").trim() ? S.notes : "None"],
+    ["Time used", fmt(S.timeUsed == null ? TOTAL_SECONDS : S.timeUsed) + " of 10:00"]
+  ];
+
+  var t = $("#summaryTable");
+  t.innerHTML = "";
+  var tb = el("tbody");
+  rows.forEach(function(r){
+    var tr = el("tr");
+    var th = el("th", null, esc(r[0]));
+    th.setAttribute("scope","row");
+    var td = el("td");
+    td.style.whiteSpace = "pre-line";
+    td.textContent = r[1];
+    tr.appendChild(th);
+    tr.appendChild(td);
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb);
+
+  renderChecklist();
+  $("#assessorNotes").value = S.assessorNotes || "";
+}
+function renderChecklist(){
+  var tb = $("#checklistBody");
+  tb.innerHTML = "";
+  BEHAVIOURS.forEach(function(b, i){
+    var key = "b" + i;
+    var tr = el("tr");
+    var th = el("th", null, esc(b));
+    th.setAttribute("scope","row");
+    th.style.fontFamily = "var(--sans)";
+    th.style.textTransform = "none";
+    th.style.letterSpacing = "0";
+    th.style.fontSize = "14px";
+    th.style.color = "var(--ink)";
+    th.style.fontWeight = "400";
+    th.style.width = "44%";
+    th.style.borderBottom = "1px solid var(--grey-100)";
+    tr.appendChild(th);
+
+    RATINGS.forEach(function(r, j){
+      var td = el("td");
+      var cls = (j === 0) ? "r-strong" : ((j === 2) ? "r-limited" : ((j === 3) ? "r-none" : ""));
+      var labels = ["S","A","L","\u2013"];
+      var btn = el("button","rate " + cls, labels[j]);
+      btn.type = "button";
+      btn.setAttribute("aria-label", b + " \u2014 " + r);
+      btn.setAttribute("aria-pressed", S.observer[key] === r ? "true" : "false");
+      btn.addEventListener("click", function(){
+        if(S.observer[key] === r) delete S.observer[key];
+        else S.observer[key] = r;
+        save();
+        renderChecklist();
+      });
+      td.appendChild(btn);
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+}
+function buildRecord(withAssessor){
+  var f = finalById(S.finalChoice);
+  var rec = f ? (f.id === "f5" ? (S.customRec || "Own recommendation") : f.t) : "Not recorded";
+  var ap = S.approach ? approachById(S.approach) : null;
+  var L = [];
+  L.push("MERIDIAN ASSESSMENT SUITE - THE ANONYMOUS REVENUE WARNING");
+  L.push("Audit disaster scenario | Group discussion | 10 minutes");
+  L.push("");
+  L.push("Final recommendation: " + rec);
+  L.push("Spokesperson: " + (S.speaker || "not recorded"));
+  L.push("Justification: " + ((S.just || "").trim() ? S.just : (S.oral ? "presented orally" : "not recorded")));
+  L.push("Stance: " + (ap ? ("Approach " + ap.id + " - " + ap.title) : "not recorded"));
+  L.push("Position revised: " + (S.revised ? "yes" : "no"));
+  L.push("Time used: " + fmt(S.timeUsed == null ? TOTAL_SECONDS : S.timeUsed) + " of 10:00");
+  L.push("");
+  L.push("Priority actions:");
+  S.actions.forEach(function(id, ix){ L.push("  " + (ix+1) + ". " + actionById(id).text); });
+  L.push("");
+  L.push("Key issues after escalation:");
+  S.issues.forEach(function(id){ L.push("  - " + labelById(ISSUES, id)); });
+  L.push("");
+  L.push("To be informed:");
+  S.inform.forEach(function(id){ L.push("  - " + labelById(INFORM, id)); });
+  L.push("");
+  L.push("To be documented:");
+  S.docs.forEach(function(id){ L.push("  - " + labelById(DOCS, id)); });
+  if((S.notes || "").trim()){
+    L.push("");
+    L.push("Discussion notes:");
+    L.push("  " + S.notes);
+  }
+  if(withAssessor){
+    L.push("");
+    L.push("OBSERVER CHECKLIST");
+    BEHAVIOURS.forEach(function(b, i){
+      L.push("  [" + (S.observer["b"+i] || "not rated") + "] " + b);
+    });
+    if((S.assessorNotes || "").trim()){
+      L.push("");
+      L.push("Assessor notes:");
+      L.push("  " + S.assessorNotes);
+    }
+    L.push("");
+    L.push("Note: spoken communication, listening and group dynamics are not assessed by this platform. Human observation is required.");
+  }
+  return L.join("\n");
+}
+function copyText(text, okMsg){
+  var done = function(){ toast("Copied", okMsg); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text, done); });
+  }else{
+    fallbackCopy(text, done);
+  }
+}
+function fallbackCopy(text, done){
+  var ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly","");
+  ta.style.position = "fixed";
+  ta.style.left = "-9999px";
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand("copy"); done(); }
+  catch(e){ toast("Copy unavailable","Select the text on screen and copy it manually."); }
+  document.body.removeChild(ta);
+}
+
+var chatPanel = $("#chatPanel");
+var chatLaunch = $("#chatLaunch");
+var chatLog = $("#chatLog");
+var chatAsk = $("#chatAsk");
+
+function toggleChat(open){
+  var willOpen = (open === undefined) ? chatPanel.hidden : open;
+  chatPanel.hidden = !willOpen;
+  chatLaunch.hidden = willOpen;
+  chatLaunch.setAttribute("aria-expanded", willOpen ? "true" : "false");
+  if(willOpen){
+    renderChat();
+    var f = chatAsk.querySelector("button");
+    if(f) f.focus();
+  }else{
+    chatLaunch.focus();
+  }
+}
+function renderChat(){
+  $("#chatDot").className = "dot" + (S.finished ? "" : " is-locked");
+  $("#chatState").textContent = S.finished ? "Unlocked \u00b7 post-assessment" : "Locked until submission";
+
+  chatLog.innerHTML = "";
+  chatAsk.innerHTML = "";
+
+  if(!S.finished){
+    var lock = el("div","locked-note");
+    lock.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'+
+      '<p><strong>The debrief is locked.</strong></p>'+
+      '<p>Revealing what is being assessed would change how you behave \u2014 which is precisely what is being assessed. This panel unlocks the moment your group submits its final decision.</p>';
+    chatLog.appendChild(lock);
+
+    var b = el("button","ask","How much time do we have left?");
+    b.type = "button";
+    b.addEventListener("click", function(){
+      pushMsg("user","How much time do we have left?");
+      pushMsg("bot","<strong>Time check</strong>" + (S.started ? ("You have " + fmt(remainingSeconds()) + " remaining of the twenty-five minutes.") : "The clock has not started yet."));
+    });
+    chatAsk.appendChild(b);
+    return;
+  }
+
+  pushMsg("bot","<strong>Assessment Debrief</strong>The exercise is complete and the clock has stopped. Select a question below. The answers are written for the group and for the assessor.");
+
+  if(S.debriefAsked && S.debriefAsked.length){
+    S.debriefAsked.forEach(function(qi){
+      var item = DEBRIEF[qi];
+      if(!item) return;
+      pushMsg("user", item.q);
+      pushMsg("bot", answerHtml(item));
+    });
+  }
+  DEBRIEF.forEach(function(item, i){
+    var b2 = el("button","ask", esc(item.q));
+    b2.type = "button";
+    b2.addEventListener("click", function(){
+      pushMsg("user", item.q);
+      pushMsg("bot", answerHtml(item));
+      if(S.debriefAsked.indexOf(i) === -1){ S.debriefAsked.push(i); save(); }
+      chatLog.scrollTop = chatLog.scrollHeight;
+    });
+    chatAsk.appendChild(b2);
+  });
+  chatLog.scrollTop = chatLog.scrollHeight;
+}
+function answerHtml(item){
+  var html = "<strong>" + esc(item.q) + "</strong><ul>";
+  item.a.forEach(function(x){ html += "<li>" + esc(x) + "</li>"; });
+  return html + "</ul>";
+}
+function pushMsg(kind, html){
+  var m = el("div","msg msg--" + kind, (kind === "user") ? esc(html) : html);
+  chatLog.appendChild(m);
+  chatLog.scrollTop = chatLog.scrollHeight;
+}
+function unlockChat(){
+  chatLaunch.classList.remove("is-locked");
+  $("#chatBadge").hidden = false;
+  renderChat();
+}
+
+$("#btnFull").addEventListener("click", function(){
+  var d = document;
+  var fsEl = d.fullscreenElement || d.webkitFullscreenElement;
+  if(!fsEl){
+    var e = d.documentElement;
+    var fn = e.requestFullscreen || e.webkitRequestFullscreen;
+    if(fn){
+      try{ fn.call(e); }
+      catch(err){ toast("Full screen unavailable","Your browser has not permitted full-screen mode."); }
+    }else{
+      toast("Full screen unavailable","Your browser does not support full-screen mode.");
+    }
+  }else{
+    var fx = d.exitFullscreen || d.webkitExitFullscreen;
+    if(fx){ try{ fx.call(d); }catch(err){} }
+  }
+});
+
+function restart(){
+  modal({
+    title:"Restart the assessment?",
+    alert:true,
+    body:"Everything this group recorded \u2014 classifications, priorities, the final decision, the assessor's checklist and notes \u2014 will be permanently erased. Use this only when you are ready for the next group.",
+    buttons:[
+      {label:"Cancel", kind:"ghost"},
+      {label:"Erase and restart", kind:"danger", onClick:function(){
+        if(tickHandle){ window.clearInterval(tickHandle); tickHandle = null; }
+        stopAutoReveal();
+        wipe();
+        S = defaultState();
+        warned2 = false;
+        warned1 = false;
+        chatLaunch.classList.add("is-locked");
+        $("#chatBadge").hidden = true;
+        chatPanel.hidden = true;
+        chatLaunch.hidden = false;
+        $("#consentBox").checked = false;
+        $("#btnStartSim").disabled = true;
+        $("#assessorPanel").open = false;
+        paintTimer();
+        renderAll();
+        goTo("landing", true);
+        toast("Assessment reset","The platform is ready for the next group.");
+      }}
+    ]
+  });
+}
+$("#btnRestart").addEventListener("click", restart);
+$("#btnRestart2").addEventListener("click", restart);
+
+$("#btnBegin").addEventListener("click", function(){ goTo("briefing"); });
+$("#btnBackLanding").addEventListener("click", function(){ goTo("landing"); });
+
+$("#consentBox").addEventListener("change", function(e){
+  S.consent = e.target.checked;
+  $("#btnStartSim").disabled = !S.consent;
+  save();
+});
+
+$("#btnStartSim").addEventListener("click", function(){
+  if(!S.consent) return;
+  startTimer();
+  goTo("signals");
+  renderDesk();
+  startAutoReveal();
+  toast("Simulation live","Twenty-five minutes. The first transmissions are already on the desk.");
+});
+
+$("#btnPull").addEventListener("click", function(){ revealNext(false); });
+
+$("#btnToActions").addEventListener("click", function(){
+  stopAutoReveal();
+  goTo("actions");
+  renderActions();
+});
+$("#btnToConseq").addEventListener("click", function(){
+  goTo("conseq");
+  renderApproaches();
+});
+$("#btnToDash").addEventListener("click", function(){
+  goTo("discussion");
+  renderDash();
+});
+$("#btnToFinal").addEventListener("click", function(){
+  S.speaker = $("#speaker").value;
+  S.notes = $("#notes").value;
+  save();
+  goTo("final");
+  renderFinal();
+});
+
+$("#speaker").addEventListener("input", function(e){ S.speaker = e.target.value; save(); });
+$("#notes").addEventListener("input", function(e){ S.notes = e.target.value; save(); });
+$("#customRec").addEventListener("input", function(e){ S.customRec = e.target.value; save(); validateFinal(); });
+$("#just").addEventListener("input", function(e){ S.just = e.target.value; save(); validateFinal(); });
+$("#oralBox").addEventListener("change", function(e){ S.oral = e.target.checked; save(); validateFinal(); });
+$("#assessorNotes").addEventListener("input", function(e){ S.assessorNotes = e.target.value; save(); });
+
+$("#btnSubmit").addEventListener("click", function(){
+  if($("#btnSubmit").disabled) return;
+  modal({
+    title:"Submit the final decision?",
+    body:"The clock stops here and the decision is recorded. Your spokesperson then presents to the assessor. The recommendation cannot be changed afterwards.",
+    buttons:[
+      {label:"Not yet", kind:"ghost"},
+      {label:"Submit the decision", kind:"brass", onClick:function(){
+        stopTimer();
+        goTo("complete");
+        renderComplete();
+        unlockChat();
+        toast("Decision recorded","The debrief is unlocked in the panel at the bottom right.");
+      }}
+    ]
+  });
+});
+
+$("#btnCopy").addEventListener("click", function(){
+  copyText(buildRecord(false), "The record of the exercise is on your clipboard.");
+});
+$("#btnCopyAssessor").addEventListener("click", function(){
+  copyText(buildRecord(true), "The full assessment record, including the checklist, is on your clipboard.");
+});
+$("#btnPrint").addEventListener("click", function(){
+  var d = $("#assessorPanel");
+  if(d) d.open = true;
+  window.setTimeout(function(){ window.print(); }, 150);
+});
+
+chatLaunch.addEventListener("click", function(){ toggleChat(true); });
+$("#chatClose").addEventListener("click", function(){ toggleChat(false); });
+
+function renderAll(){
+  renderDesk();
+  renderActions();
+  renderApproaches();
+  renderEscalation();
+  renderDash();
+  renderFinal();
+  renderComplete();
+  renderChat();
+}
+
+function boot(){
+  buildRail();
+  var restored = load();
+
+  $("#consentBox").checked = !!S.consent;
+  $("#btnStartSim").disabled = !S.consent;
+
+  renderAll();
+
+  if(S.finished){
+    chatLaunch.classList.remove("is-locked");
+    $("#chatBadge").hidden = false;
+  }
+
+  if(restored && S.started && !S.finished && remainingSeconds() <= 0){
+    S.remaining = 0;
+    goTo("final", true);
+    renderFinal();
+    paintTimer();
+    window.setTimeout(function(){
+      modal({
+        title:"Time has expired",
+        alert:true,
+        body:"The twenty-five minutes allotted to this group have run out. Record the recommendation the group had reached.",
+        buttons:[{label:"Record our decision", kind:"brass"}]
+      });
+    }, 400);
+    return;
+  }
+
+  goTo(S.phase || "landing", true);
+  paintTimer();
+
+  if(S.started && !S.finished){
+    var r = remainingSeconds();
+    if(r <= 120) warned2 = true;
+    if(r <= 60) warned1 = true;
+    runTimer();
+    if(S.phase === "signals" && S.revealed < SIGNALS.length) startAutoReveal();
+    if(restored) toast("Session restored","The clock was still running. " + fmt(r) + " remaining.");
+  }
+}
+
+window.addEventListener("beforeunload", save);
+document.addEventListener("visibilitychange", function(){ if(document.hidden) save(); });
+
+boot();
+})();
+</script>
+</body>
+</html>
